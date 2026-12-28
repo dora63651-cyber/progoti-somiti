@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রগতি সঞ্চয় সমিতি — ডিজিটাল হিসাব অ্যাপ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Hind Siliguri", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #ecfdf5 0%, #f8fafc 45%, #eef2ff 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 118, 110, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white shadow-lg border-b border-amber-400/30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="w-14 h-14 rounded-2xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0">
+          <img src="logo.png" alt="প্রগতি সঞ্চয় সমিতি লোগো" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain" />
+          <div class="hidden w-full h-full items-center justify-center text-emerald-900 font-extrabold text-xs text-center leading-tight">PSS</div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wide text-amber-300">প্রগতি সঞ্চয় সমিতি</h1>
+          <p class="text-xs text-emerald-100">সঞ্চয়ে শক্তি, প্রগতিতে অগ্রগতি • শুক্র ৳৩০০ ও মঙ্গল ৳২০০</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 flex-wrap">
+        <button onclick="showSection('auth')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20">লগইন</button>
+        <button onclick="showSection('register')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950">নতুন সদস্য রেজিস্ট্রেশন</button>
+        <button id="memberNavBtn" onclick="showSection('member')" class="hidden px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950">আমার প্রোফাইল</button>
+        <button id="adminNavBtn" onclick="showSection('admin')" class="hidden px-3.5 py-2 rounded-xl text-sm font-semibold bg-rose-500 text-white">অ্যাডমিন প্যানেল</button>
+        <button id="logoutBtn" onclick="logoutUser()" class="hidden px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-white/20">লগআউট</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Notice Banner -->
+    <div id="noticeBanner" class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+      <div class="text-sm">
+        <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold text-xs mr-2">নোটিশ</span>
+        <span id="noticeText">প্রতি শুক্রবার ৳৩০০ ও মঙ্গলবার ৳২০০ কিস্তি পরিশোধ করুন। নতুন সদস্যকে বর্তমান সমতা জমা দিয়ে যুক্ত হতে হবে।</span>
+      </div>
+      <span class="text-xs text-slate-500">সুরক্ষিত আইডি-ভিত্তিক পোর্টাল</span>
+    </div>
+
+    <!-- ==================== LOGIN VIEW ==================== -->
+    <section id="authSection" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex items-center gap-4">
+          <img src="logo.png" alt="লোগো" onerror="this.style.display='none'" class="w-24 h-24 object-contain rounded-2xl bg-white p-2 border" />
+          <div>
+            <h2 class="text-2xl font-bold text-emerald-950">প্রগতি সঞ্চয় সমিতি</h2>
+            <p class="text-sm text-slate-600">শুধুমাত্র অনুমোদিত সদস্য ও অ্যাডমিন নিজস্ব আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করতে পারবেন।</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <p class="text-xs text-emerald-800">সমিতির মোট ফান্ড</p>
+            <p id="publicTotalFund" class="text-2xl font-extrabold text-emerald-900 mt-1">৳০</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <p class="text-xs text-amber-900">নতুন সদস্যের সমতা জমা</p>
+            <p id="publicEqualShare" class="text-2xl font-extrabold text-amber-800 mt-1">৳০</p>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-600 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-1">
+          <p><strong>ডেমো অ্যাডমিন:</strong> PSS-ADMIN / admin123</p>
+          <p><strong>ডেমো সদস্য:</strong> PSS-2026-001 / 123456</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+        <h3 class="text-xl font-bold mb-1">সদস্য / অ্যাডমিন লগইন</h3>
+        <p class="text-sm text-slate-500 mb-5">আপনার ইউনিক মেম্বার আইডি ও পাসওয়ার্ড দিন</p>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">মেম্বার আইডি</label>
+            <input id="loginId" type="text" required placeholder="যেমন: PSS-2026-001 বা PSS-ADMIN" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm uppercase" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">পাসওয়ার্ড</label>
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" />
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white py-3 font-semibold text-sm shadow">
+            লগইন করুন
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SELF REGISTRATION VIEW ==================== -->
+    <section id="registerSection" class="hidden glass-card rounded-3xl p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-emerald-950">নতুন সদস্য রেজিস্ট্রেশন ফর্ম</h2>
+          <p class="text-sm text-slate-600">অ্যাডমিন NID/জন্ম নিবন্ধন ও ছবি যাচাই করে আপনাকে অনুমোদন দেবেন।</p>
+        </div>
+        <div class="bg-amber-100 text-amber-950 px-4 py-2 rounded-2xl text-sm font-bold">
+          সমতা জমা প্রয়োজন: <span id="regEqualShare">৳০</span>
+        </div>
+      </div>
+
+      <form id="registerForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">পূর্ণ নাম *</label>
+          <input id="regName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">মোবাইল নম্বর *</label>
+          <input id="regPhone" type="tel" required placeholder="017XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold mb-1">সম্পূর্ণ ঠিকানা *</label>
+          <input id="regAddress" type="text" required placeholder="গ্রাম/মহল্লা, ডাকঘর, উপজেলা, জেলা" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">NID বা জন্ম নিবন্ধন নম্বর *</label>
+          <input id="regDocNo" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">জন্ম সাল *</label>
+          <input id="regBirthYear" type="number" min="1950" max="2020" required placeholder="যেমন: 1999" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">পাসওয়ার্ড সেট করুন (কমপক্ষে ৬ অক্ষর) *</label>
+          <input id="regPassword" type="password" minlength="6" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">সমতা জমা TrxID (বিকাশ/নগদ) *</label>
+          <input id="regTrx" type="text" required placeholder="যেমন: TRX987654" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase" />
+        </div>
+
+        <div class="rounded-2xl border border-dashed border-emerald-400 bg-emerald-50/50 p-4 space-y-2">
+          <label class="block text-sm font-semibold">NID বা জন্ম নিবন্ধনের ছবি *</label>
+          <input id="regDocFile" type="file" accept="image/*" required onchange="previewFile(this, 'docPreview')" class="text-xs w-full" />
+          <img id="docPreview" class="hidden w-full h-36 object-cover rounded-xl border" />
+        </div>
+
+        <div class="rounded-2xl border border-dashed border-amber-400 bg-amber-50/50 p-4 space-y-2">
+          <label class="block text-sm font-semibold">সাদা ব্যাকগ্রাউন্ডের পাসপোর্ট সাইজ ছবি *</label>
+          <input id="regPhotoFile" type="file" accept="image/*" required onchange="previewFile(this, 'photoPreview')" class="text-xs w-full" />
+          <img id="photoPreview" class="hidden w-28 h-32 object-cover rounded-xl border bg-white mx-auto" />
+        </div>
+
+        <div class="md:col-span-2 pt-2">
+          <button type="submit" class="w-full rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white py-3 font-bold text-sm">
+            আবেদন সাবমিট করুন
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== MEMBER PROFILE VIEW ==================== -->
+    <section id="memberSection" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex items-center gap-4">
+          <img id="mAvatar" src="" alt="ছবি" class="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-600 bg-white" />
+          <div>
+            <span id="mIdBadge" class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
+            <h2 id="mName" class="text-2xl font-bold mt-1"></h2>
+            <p id="mMeta" class="text-sm text-slate-600"></p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-slate-500">সমিতির মোট ফান্ড</p>
+          <p id="mSomitiFund" class="text-3xl font-extrabold text-emerald-800">৳০</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-slate-500">আমার ব্যক্তিগত মোট জমা</p>
+          <p id="mMyDeposit" class="text-2xl font-extrabold text-emerald-700 mt-1">৳০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-slate-500">পেন্ডিং যাচাই (bKash/Nagad)</p>
+          <p id="mMyPending" class="text-2xl font-extrabold text-amber-600 mt-1">৳০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-slate-500">সমতা মানদণ্ড (প্রতি সদস্য)</p>
+          <p id="mEqualBenchmark" class="text-2xl font-extrabold text-slate-800 mt-1">৳০</p>
+        </div>
+      </div>
+
+      <!-- Submit Deposit -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-bold">বিকাশ / নগদ সেন্ড মানি জমা দিন</h3>
+        <form id="memberPaymentForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <select id="mPayMethod" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option value="bKash">বিকাশ (Send Money)</option>
+            <option value="Nagad">নগদ (Send Money)</option>
+          </select>
+          <select id="mPayAmount" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option value="300">শুক্রবার — ৳৩০০</option>
+            <option value="200">মঙ্গলবার — ৳২০০</option>
+            <option value="500">উভয় দিন — ৳৫০০</option>
+          </select>
+          <input id="mPayTrx" type="text" required placeholder="TrxID লিখুন" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm uppercase" />
+          <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5">
+            রিকোয়েস্ট পাঠান
+          </button>
+        </form>
+      </div>
+
+      <!-- History -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="text-lg font-bold mb-3">আমার লেনদেনের ইতিহাস</h3>
+        <div id="memberTxList" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN PANEL VIEW ==================== -->
+    <section id="adminSection" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">সমিতির মোট ফান্ড</p>
+          <p id="aTotalFund" class="text-2xl font-extrabold text-emerald-800 mt-1">৳০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">সক্রিয় সদস্য</p>
+          <p id="aActiveMembers" class="text-2xl font-extrabold mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">নতুন আবেদন</p>
+          <p id="aPendingRegs" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">পেন্ডিং পেমেন্ট</p>
+          <p id="aPendingTxns" class="text-2xl font-extrabold text-blue-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Pending Registrations -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="text-lg font-bold mb-4">নতুন সদস্য রেজিস্ট্রেশন যাচাই</h3>
+        <div id="pendingRegsList" class="space-y-4"></div>
+      </div>
+
+      <!-- Direct Deposit & Notice/Backup -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-6 space-y-3">
+          <h3 class="text-lg font-bold">সরাসরি টাকা যোগ বা খরচ/উত্তোলন</h3>
+          <form id="adminTxnForm" class="space-y-3">
+            <select id="aMemberSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="aTxnKind" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                <option value="DEPOSIT">জমা (Deposit)</option>
+                <option value="EXPENSE">খরচ/উত্তোলন (Fund Out)</option>
+              </select>
+              <input id="aTxnAmount" type="number" min="1" value="300" required class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+            </div>
+            <input id="aTxnNote" type="text" placeholder="নোট (যেমন: শুক্রবার ৩০০ / মঙ্গলবার ২০০)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+            <button type="submit" class="w-full rounded-xl bg-emerald-800 text-white py-2.5 text-sm font-semibold">এন্ট্রি সেভ করুন</button>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 space-y-3">
+          <h3 class="text-lg font-bold">নোটিশ ও ব্যাকআপ টুলস</h3>
+          <div class="flex gap-2">
+            <input id="noticeInput" type="text" placeholder="নতুন নোটিশ লিখুন..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <button onclick="updateNotice()" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-semibold text-sm">আপডেট</button>
+          </div>
+          <div class="flex gap-2 pt-2 flex-wrap">
+            <button onclick="exportBackup()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold">JSON ব্যাকআপ ডাউনলোড</button>
+            <label class="px-4 py-2 rounded-xl bg-slate-200 text-slate-900 text-sm font-semibold cursor-pointer">
+              ব্যাকআপ রিস্টোর
+              <input type="file" accept=".json" onchange="importBackup(this)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Payments -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="text-lg font-bold mb-3">বিকাশ / নগদ পেমেন্ট যাচাই</h3>
+        <div id="adminPendingTxns" class="space-y-2 text-sm"></div>
+      </div>
+
+      <!-- Members Table -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="text-lg font-bold mb-3">সক্রিয় সদস্য তালিকা</h3>
+        <div id="adminMembersList" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const DB_KEY = "progoti_somiti_db_v1";
+    const SESSION_KEY = "progoti_somiti_session_v1";
+
+    const seedDB = {
+      notice: "প্রতি শুক্রবার ৳৩০০ ও মঙ্গলবার ৳২০০ কিস্তি পরিশোধ করুন। নতুন সদস্যকে বর্তমান সমতা জমা দিয়ে যুক্ত হতে হবে।",
+      members: [
+        {
+          memberId: "PSS-ADMIN",
+          name: "সমিতি অ্যাডমিন",
+          phone: "01700000000",
+          address: "সিলেট",
+          docNo: "ADMIN",
+          birthYear: 1995,
+          passwordHash: btoa("admin123"),
+          role: "admin",
+          photo: "",
+          docPhoto: ""
+        },
+        {
+          memberId: "PSS-2026-001",
+          name: "মেহেদী হাসান",
+          phone: "01711000001",
+          address: "সিলেট সদর",
+          docNo: "1999000001",
+          birthYear: 1999,
+          passwordHash: btoa("123456"),
+          role: "member",
+          photo: "",
+          docPhoto: ""
+        }
+      ],
+      pendingRegistrations: [],
+      txns: [
+        { id: 1, memberId: "PSS-2026-001", kind: "DEPOSIT", method: "Cash", amount: 500, note: "প্রারম্ভিক জমা (শুক্র+মঙ্গল)", status: "Approved", date: "শুরু" }
+      ]
+    };
+
+    function getDB() {
+      const raw = localStorage.getItem(DB_KEY);
+      if (!raw) {
+        localStorage.setItem(DB_KEY, JSON.stringify(seedDB));
+        return structuredClone(seedDB);
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getSession() {
+      return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    }
+
+    function setSession(user) {
+      if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      else localStorage.removeItem(SESSION_KEY);
+    }
+
+    function calcFund(db) {
+      const deposits = db.txns.filter(t => t.kind === "DEPOSIT" && t.status === "Approved").reduce((s, t) => s + t.amount, 0);
+      const expenses = db.txns.filter(t => t.kind === "EXPENSE" && t.status === "Approved").reduce((s, t) => s + t.amount, 0);
+      return deposits - expenses;
+    }
+
+    function calcEqualShare(db) {
+      const activeMembers = db.members.filter(m => m.role === "member");
+      const fund = Math.max(0, calcFund(db));
+      if (activeMembers.length === 0) return 500;
+      return Math.round(fund / activeMembers.length);
+    }
+
+    function previewFile(input, imgId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById(imgId);
+        img.src = reader.result;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showSection(name) {
+      const session = getSession();
+      if (name === "admin" && (!session || session.role !== "admin")) {
+        alert("অ্যাডমিন প্যানেলে প্রবেশের অনুমতি নেই।");
+        name = "auth";
+      }
+      if (name === "member" && !session) {
+        alert("প্রথমে আপনার মেম্বার আইডি ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+        name = "auth";
+      }
+
+      ["authSection", "registerSection", "memberSection", "adminSection"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(name + "Section").classList.remove("hidden");
+      renderAll();
+    }
+
+    document.getElementById("loginForm").onsubmit = function(e) {
+      e.preventDefault();
+      const memberId = document.getElementById("loginId").value.trim().toUpperCase();
+      const pass = document.getElementById("loginPassword").value;
+      const db = getDB();
+      const user = db.members.find(m => m.memberId === memberId && m.passwordHash === btoa(pass));
+      if (!user) {
+        alert("ভুল মেম্বার আইডি বা পাসওয়ার্ড!");
+        return;
+      }
+      setSession({ memberId: user.memberId, role: user.role });
+      showSection(user.role === "admin" ? "admin" : "member");
+    };
+
+    function logoutUser() {
+      setSession(null);
+      showSection("auth");
+    }
+
+    document.getElementById("registerForm").onsubmit = async function(e) {
+      e.preventDefault();
+      const db = getDB();
+      const docFile = document.getElementById("regDocFile").files[0];
+      const photoFile = document.getElementById("regPhotoFile").files[0];
+
+      const docPhoto = await readFileAsDataURL(docFile);
+      const photo = await readFileAsDataURL(photoFile);
+      const equalShare = calcEqualShare(db);
+
+      const reg = {
+        id: Date.now(),
+        name: document.getElementById("regName").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        address: document.getElementById("regAddress").value.trim(),
+        docNo: document.getElementById("regDocNo").value.trim(),
+        birthYear: Number(document.getElementById("regBirthYear").value),
+        passwordHash: btoa(document.getElementById("regPassword").value),
+        trxId: document.getElementById("regTrx").value.trim().toUpperCase(),
+        equalShare,
+        docPhoto,
+        photo,
+        submittedAt: new Date().toLocaleDateString("bn-BD")
+      };
+
+      db.pendingRegistrations.unshift(reg);
+      saveDB(db);
+      this.reset();
+      document.getElementById("docPreview").classList.add("hidden");
+      document.getElementById("photoPreview").classList.add("hidden");
+      alert("আপনার আবেদন জমা হয়েছে! অ্যাডমিন ডকুমেন্ট যাচাই করে অনুমোদন দিলে আপনার ইউনিক আইডি পাবেন।");
+      showSection("auth");
+    };
+
+    function approveRegistration(regId) {
+      const db = getDB();
+      const reg = db.pendingRegistrations.find(r => r.id === regId);
+      if (!reg) return;
+
+      const year = new Date().getFullYear();
+      const count = db.members.filter(m => m.role === "member").length + 1;
+      const memberId = `PSS-${year}-${String(count).padStart(3, "0")}`;
+
+      db.members.push({
+        memberId,
+        name: reg.name,
+        phone: reg.phone,
+        address: reg.address,
+        docNo: reg.docNo,
+        birthYear: reg.birthYear,
+        passwordHash: reg.passwordHash,
+        role: "member",
+        photo: reg.photo,
+        docPhoto: reg.docPhoto
+      });
+
+      if (reg.equalShare > 0) {
+        db.txns.push({
+          id: Date.now() + 1,
+          memberId,
+          kind: "DEPOSIT",
+          method: "Joining Equal Share",
+          amount: reg.equalShare,
+          note: `TrxID: ${reg.trxId}`,
+          status: "Approved",
+          date: new Date().toLocaleDateString("bn-BD")
+        });
+      }
+
+      db.pendingRegistrations = db.pendingRegistrations.filter(r => r.id !== regId);
+      saveDB(db);
+      alert(`সদস্য অনুমোদিত! নতুন আইডি: ${memberId}`);
+      renderAll();
+    }
+
+    function rejectRegistration(regId) {
+      const db = getDB();
+      db.pendingRegistrations = db.pendingRegistrations.filter(r => r.id !== regId);
+      saveDB(db);
+      renderAll();
+    }
+
+    function removeMember(memberId) {
+      if (memberId === "PSS-ADMIN") return;
+      if (!confirm(`${memberId} সদস্যকে রিমোভ করতে চান?`)) return;
+      const db = getDB();
+      db.members = db.members.filter(m => m.memberId !== memberId);
+      saveDB(db);
+      renderAll();
+    }
+
+    document.getElementById("memberPaymentForm").onsubmit = function(e) {
+      e.preventDefault();
+      const session = getSession();
+      if (!session) return;
+      const db = getDB();
+      db.txns.unshift({
+        id: Date.now(),
+        memberId: session.memberId,
+        kind: "DEPOSIT",
+        method: document.getElementById("mPayMethod").value,
+        amount: Number(document.getElementById("mPayAmount").value),
+        note: `TrxID: ${document.getElementById("mPayTrx").value.trim().toUpperCase()}`,
+        status: "Pending",
+        date: new Date().toLocaleDateString("bn-BD")
+      });
+      saveDB(db);
+      this.reset();
+      alert("পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে।");
+      renderAll();
+    };
+
+    document.getElementById("adminTxnForm").onsubmit = function(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.txns.unshift({
+        id: Date.now(),
+        memberId: document.getElementById("aMemberSelect").value,
+        kind: document.getElementById("aTxnKind").value,
+        method: "Admin Direct",
+        amount: Number(document.getElementById("aTxnAmount").value),
+        note: document.getElementById("aTxnNote").value.trim() || "অ্যাডমিন এন্ট্রি",
+        status: "Approved",
+        date: new Date().toLocaleDateString("bn-BD")
+      });
+      saveDB(db);
+      document.getElementById("aTxnNote").value = "";
+      alert("এন্ট্রি সেভ হয়েছে।");
+      renderAll();
+    };
+
+    function decideTxn(id, status) {
+      const db = getDB();
+      db.txns = db.txns.map(t => t.id === id ? { ...t, status } : t);
+      saveDB(db);
+      renderAll();
+    }
+
+    function updateNotice() {
+      const val = document.getElementById("noticeInput").value.trim();
+      if (!val) return;
+      const db = getDB();
+      db.notice = val;
+      saveDB(db);
+      document.getElementById("noticeInput").value = "";
+      renderAll();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([localStorage.getItem(DB_KEY) || "{}"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "progoti-somiti-backup.json";
+      a.click();
+    }
+
+    function importBackup(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(DB_KEY, reader.result);
+        alert("ব্যাকআপ রিস্টোর হয়েছে!");
+        renderAll();
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      const db = getDB();
+      const session = getSession();
+      const fund = calcFund(db);
+      const equalShare = calcEqualShare(db);
+
+      document.getElementById("noticeText").textContent = db.notice;
+      document.getElementById("publicTotalFund").textContent = `৳${fund}`;
+      document.getElementById("publicEqualShare").textContent = `৳${equalShare}`;
+      document.getElementById("regEqualShare").textContent = `৳${equalShare}`;
+
+      document.getElementById("memberNavBtn").classList.toggle("hidden", !session);
+      document.getElementById("adminNavBtn").classList.toggle("hidden", !(session && session.role === "admin"));
+      document.getElementById("logoutBtn").classList.toggle("hidden", !session);
+
+      if (session) {
+        const me = db.members.find(m => m.memberId === session.memberId);
+        if (me) {
+          const myTxns = db.txns.filter(t => t.memberId === me.memberId);
+          const myDeposit = myTxns.filter(t => t.kind === "DEPOSIT" && t.status === "Approved").reduce((s, t) => s + t.amount, 0);
+          const myPending = myTxns.filter(t => t.status === "Pending").reduce((s, t) => s + t.amount, 0);
+
+          document.getElementById("mIdBadge").textContent = me.memberId;
+          document.getElementById("mName").textContent = me.name;
+          document.getElementById("mMeta").textContent = `${me.phone} • ${me.address} • NID/BRN: ${me.docNo} (${me.birthYear})`;
+          document.getElementById("mAvatar").src = me.photo || "logo.png";
+          document.getElementById("mSomitiFund").textContent = `৳${fund}`;
+          document.getElementById("mMyDeposit").textContent = `৳${myDeposit}`;
+          document.getElementById("mMyPending").textContent = `৳${myPending}`;
+          document.getElementById("mEqualBenchmark").textContent = `৳${equalShare}`;
+
+          document.getElementById("memberTxList").innerHTML = myTxns.length
+            ? myTxns.map(t => `<div class="flex justify-between items-center border rounded-xl p-3"><div><b>${t.method}</b> • ${t.note} <span class="text-xs text-slate-500">(${t.date})</span></div><div class="font-bold">${t.kind === "EXPENSE" ? "-" : "+"}৳${t.amount} <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-slate-100">${t.status}</span></div></div>`).join("")
+            : `<p class="text-slate-500">কোনো লেনদেন নেই।</p>`;
+        }
+      }
+
+      if (session && session.role === "admin") {
+        const activeMembers = db.members.filter(m => m.role === "member");
+        const pendingTxns = db.txns.filter(t => t.status === "Pending");
+
+        document.getElementById("aTotalFund").textContent = `৳${fund}`;
+        document.getElementById("aActiveMembers").textContent = activeMembers.length;
+        document.getElementById("aPendingRegs").textContent = db.pendingRegistrations.length;
+        document.getElementById("aPendingTxns").textContent = pendingTxns.length;
+
+        document.getElementById("aMemberSelect").innerHTML = db.members
+          .filter(m => m.role === "member")
+          .map(m => `<option value="${m.memberId}">${m.memberId} — ${m.name}</option>`).join("");
+
+        document.getElementById("pendingRegsList").innerHTML = db.pendingRegistrations.length
+          ? db.pendingRegistrations.map(r => `
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white">
+              <div class="flex justify-between flex-wrap gap-2">
+                <div>
+                  <p class="font-bold text-base">${r.name} (${r.phone})</p>
+                  <p class="text-xs text-slate-600">${r.address} • ডক: ${r.docNo} • জন্ম: ${r.birthYear} • সমতা TrxID: <b>${r.trxId}</b> (৳${r.equalShare})</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="approveRegistration(${r.id})" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">অনুমোদন ও আইডি দিন</button>
+                  <button onclick="rejectRegistration(${r.id})" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">বাতিল</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><p class="text-xs text-slate-500 mb-1">পাসপোর্ট ছবি</p><img src="${r.photo}" class="h-28 rounded-xl object-cover border" /></div>
+                <div><p class="text-xs text-slate-500 mb-1">NID / জন্ম নিবন্ধন</p><img src="${r.docPhoto}" class="h-28 rounded-xl object-cover border" /></div>
+              </div>
+            </div>
+          `).join("")
+          : `<p class="text-slate-500 text-sm">কোনো অপেক্ষমাণ রেজিস্ট্রেশন নেই।</p>`;
+
+        document.getElementById("adminPendingTxns").innerHTML = pendingTxns.length
+          ? pendingTxns.map(t => `
+            <div class="flex justify-between items-center border rounded-xl p-3 bg-white flex-wrap gap-2">
+              <div><b>${t.memberId}</b> • ${t.method} • ৳${t.amount} • ${t.note}</div>
+              <div class="flex gap-2">
+                <button onclick="decideTxn(${t.id}, 'Approved')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Approve</button>
+                <button onclick="decideTxn(${t.id}, 'Rejected')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold">Reject</button>
+              </div>
+            </div>
+          `).join("")
+          : `<p class="text-slate-500">কোনো পেন্ডিং পেমেন্ট নেই।</p>`;
+
+        document.getElementById("adminMembersList").innerHTML = activeMembers.map(m => `
+          <div class="flex justify-between items-center border rounded-xl p-3 bg-white flex-wrap gap-2">
+            <div><b>${m.memberId}</b> — ${m.name} (${m.phone})</div>
+            <button onclick="removeMember('${m.memberId}')" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">রিমোভ</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
