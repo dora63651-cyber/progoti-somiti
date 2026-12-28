@@ -7,104 +7,56 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f3f6f4;
-      --card: #ffffff;
-      --primary: #0f5f3c;
-      --primary-dark: #073d26;
-      --accent: #f4b400;
-      --text: #18221d;
-      --muted: #5a6961;
-      --border: #dce6e0;
-      --danger: #b91c1c;
-      --warn-bg: #fff8e6;
-      --info-bg: #eef6ff;
-      --ok-bg: #e8f5ee;
+      --bg: #f3f6f4; --card: #ffffff; --primary: #0f5f3c; --primary-dark: #073d26;
+      --accent: #f4b400; --text: #18221d; --muted: #5a6961; --border: #dce6e0;
+      --danger: #b91c1c; --warn-bg: #fff8e6; --info-bg: #eef6ff; --ok-bg: #e8f5ee;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Hind Siliguri", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     .topbar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: #fff; border-bottom: 1px solid var(--border); padding: 12px 14px;
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
     .brand h1 { margin: 0; font-size: 1.05rem; }
     .brand p { margin: 1px 0 0; font-size: 0.78rem; color: var(--muted); }
     .role-pill {
-      display: inline-flex; align-items: center; gap: 6px;
       background: #eef3f0; color: var(--text); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
     }
-    .icon-btn {
-      background: #eef3f0; color: var(--text); border: none; border-radius: 10px;
-      padding: 8px 10px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
-    }
+    .icon-btn { background: #eef3f0; color: var(--text); border: none; border-radius: 10px; padding: 8px 10px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
     .wrap { max-width: 680px; margin: 14px auto; padding: 0 12px; display: grid; gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .hero-fund {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff; border-radius: 16px; padding: 16px;
-    }
-    .hero-fund .sub { font-size: 0.84rem; opacity: 0.9; }
+    .hero-fund { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 16px; }
     .hero-fund .amt { font-size: 2rem; font-weight: 900; margin: 4px 0; }
-    .hero-fund .meta { font-size: 0.84rem; opacity: 0.92; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .mini-stat { border-radius: 12px; padding: 11px; border: 1px solid var(--border); text-align: center; }
     .mini-stat .num { font-size: 1.35rem; font-weight: 800; margin-top: 3px; }
-    .s-green { background: var(--ok-bg); }
-    .s-warn { background: var(--warn-bg); }
-    .s-blue { background: var(--info-bg); }
+    .s-green { background: var(--ok-bg); } .s-warn { background: var(--warn-bg); } .s-blue { background: var(--info-bg); }
     .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .quick-btn {
-      background: #f7faf8; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 6px; text-align: center; cursor: pointer; font-size: 0.8rem; font-weight: 700;
-    }
+    .quick-btn { background: #f7faf8; border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
     .quick-btn span { display: block; font-size: 1.2rem; margin-bottom: 4px; }
-    .row-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .btn { border: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+    .row-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .doc-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .doc-thumbs img { width: 68px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+    .btn { border: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #111; }
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
     .btn-soft { background: #eef3f0; color: var(--text); }
-    .pay-box {
-      background: #f4f9f6; border: 1px solid #c7ddd0; border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
+    .pay-box { background: #f4f9f6; border: 1px solid #c7ddd0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .pay-num { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 0.92rem; }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem;
-    }
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: #fff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 30;
-    }
-    .nav-item {
-      background: none; border: none; padding: 8px 4px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--muted); font-size: 0.74rem; font-weight: 700;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 30; }
+    .nav-item { background: none; border: none; padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 0.74rem; font-weight: 700; }
     .nav-item.active { color: var(--primary-dark); background: #eef7f2; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.48);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.52); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; padding: 16px; max-height: 90vh; overflow: auto; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 460px; padding: 16px; max-height: 90vh; overflow: auto; }
     .msg { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); margin-top: 6px; }
   </style>
 </head>
@@ -124,7 +76,6 @@
   </header>
 
   <main class="wrap" id="appRoot"></main>
-
   <nav class="bottom-nav" id="bottomNav"></nav>
 
   <!-- লগইন / রেজিস্ট্রেশন / প্রথমবার অ্যাডমিন সেটআপ মডাল -->
@@ -135,9 +86,9 @@
         <button class="btn btn-soft" onclick="closeAuthModal()">✕</button>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:12px;">
-        <button class="btn btn-soft" id="tabMemberLogin" onclick="switchAuthTab('member')">সদস্য লগইন</button>
-        <button class="btn btn-soft" id="tabRegister" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
-        <button class="btn btn-soft" id="tabAdmin" onclick="switchAuthTab('admin')">অ্যাডমিন</button>
+        <button class="btn btn-soft" onclick="switchAuthTab('member')">সদস্য লগইন</button>
+        <button class="btn btn-soft" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
+        <button class="btn btn-soft" onclick="switchAuthTab('admin')">অ্যাডমিন</button>
       </div>
 
       <div id="authMemberBox">
@@ -149,8 +100,11 @@
       <div id="authRegisterBox" style="display:none;">
         <div class="field"><label>পূর্ণ নাম</label><input id="regName" /></div>
         <div class="field"><label>মোবাইল নম্বর</label><input id="regPhone" /></div>
-        <div class="field"><label>NID নম্বর</label><input id="regNid" /></div>
+        <div class="field"><label>NID / আইডি কার্ড নম্বর</label><input id="regNid" /></div>
         <div class="field"><label>পাসওয়ার্ড (নিজে সেট করুন)</label><input id="regPass" type="password" /></div>
+        <div class="field"><label>নিজের ছবি আপলোড</label><input id="regPhoto" type="file" accept="image/*" /></div>
+        <div class="field"><label>আইডি কার্ড (NID) এর ছবি আপলোড</label><input id="regNidImg" type="file" accept="image/*" /></div>
+        <div class="field"><label>জন্মনিবন্ধনের ছবি আপলোড</label><input id="regBirthImg" type="file" accept="image/*" /></div>
         <button class="btn btn-accent" style="width:100%;" onclick="doRegister()">আবেদন পাঠান</button>
       </div>
 
@@ -166,33 +120,51 @@
     </div>
   </div>
 
+  <!-- অ্যাডমিন নিজে থেকে নতুন সদস্য যুক্ত করার মডাল -->
+  <div class="modal-backdrop" id="addMemberModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">নতুন সদস্য যুক্ত করুন</h3>
+        <button class="btn btn-soft" onclick="closeAddMemberModal()">✕</button>
+      </div>
+      <div class="field"><label>পূর্ণ নাম</label><input id="addName" /></div>
+      <div class="field"><label>মোবাইল নম্বর</label><input id="addPhone" /></div>
+      <div class="field"><label>NID নম্বর</label><input id="addNid" /></div>
+      <div class="field"><label>সদস্যের পাসওয়ার্ড</label><input id="addPass" type="password" /></div>
+      <div class="field"><label>শুরুর জমা (৳)</label><input id="addInitBalance" type="number" value="0" /></div>
+      <div class="field"><label>নিজের ছবি (ঐচ্ছিক)</label><input id="addPhoto" type="file" accept="image/*" /></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="doAdminAddMember()">সদস্য সেভ ও আইডি তৈরি করুন</button>
+    </div>
+  </div>
+
+  <!-- ছবি বড় করে দেখার মডাল -->
+  <div class="modal-backdrop" id="imgModal" onclick="this.classList.remove('open')">
+    <div class="modal" style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="imgPreviewLarge" style="max-width:100%;border-radius:12px;" alt="ডকুমেন্ট" />
+      <button class="btn btn-soft" style="margin-top:10px;" onclick="imgModal.classList.remove('open')">বন্ধ করুন</button>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "pss_full_portal_v1";
-    const PAYMENT_NUMBERS = {
-      bkash: "01761298467",
-      nagad: "01821453399"
-    };
+    const STORAGE_KEY = "pss_full_portal_v2";
+    const PAYMENT_NUMBERS = { bkash: "01761298467", nagad: "01821453399" };
 
     const INITIAL_STATE = {
-      session: { role: "guest", memberId: null }, // "guest" | "member" | "admin"
-      adminCreds: null, // প্রথমবার সেট হবে (কোনো ডেমো নেই)
+      session: { role: "guest", memberId: null },
+      adminCreds: null,
       config: {
-        totalFund: 0,
-        equalizationFee: 500,
-        fridayEnabled: true,
-        fridayAmount: 300,
-        tuesdayEnabled: false,
-        tuesdayAmount: 200,
+        totalFund: 0, equalizationFee: 500,
+        fridayEnabled: true, fridayAmount: 300,
+        tuesdayEnabled: false, tuesdayAmount: 200,
         notice: "শুধুমাত্র শুক্রবার ৩০০ টাকা কিস্তি পরিশোধ করুন। নতুন সদস্যকে সমতা জমা দিয়ে যুক্ত হতে হবে।"
       },
       pendingMembers: [],
       members: [],
       pendingPayments: [],
-      ledger: [] // { id, type, memberId, method, trxId, amount, note, time }
+      ledger: []
     };
 
     let activeTab = "dashboard";
-
     const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
     const money = n => `৳${bn(Number(n || 0).toLocaleString("en-US"))}`;
 
@@ -200,8 +172,7 @@
       try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
         return {
-          ...INITIAL_STATE,
-          ...(s || {}),
+          ...INITIAL_STATE, ...(s || {}),
           session: { ...INITIAL_STATE.session, ...((s && s.session) || {}) },
           config: { ...INITIAL_STATE.config, ...((s && s.config) || {}) },
           pendingMembers: Array.isArray(s && s.pendingMembers) ? s.pendingMembers : [],
@@ -211,11 +182,40 @@
         };
       } catch { return structuredClone(INITIAL_STATE); }
     }
-    function saveState(st) { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
+    function saveState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
+      catch { alert("ছবির সাইজ বেশি হওয়ায় ব্রাউজারে সেভ করা যায়নি। ছোট ছবি দিন।"); }
+    }
 
     async function sha256(str) {
       const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
       return Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function fileToCompressedDataUrl(file, maxW = 640, quality = 0.72) {
+      return new Promise(resolve => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openLargeImg(src) {
+      if (!src) return;
+      imgPreviewLarge.src = src;
+      imgModal.classList.add("open");
     }
 
     function copyText(val) {
@@ -227,18 +227,12 @@
       const st = loadState();
       if (st.session.role !== "guest") {
         st.session = { role: "guest", memberId: null };
-        saveState(st);
-        activeTab = "dashboard";
-        render();
-        return;
+        saveState(st); activeTab = "dashboard"; render(); return;
       }
-      document.getElementById("authModal").classList.add("open");
+      authModal.classList.add("open");
       switchAuthTab(defaultTab || (st.adminCreds ? "member" : "admin"));
     }
-    function closeAuthModal() {
-      document.getElementById("authModal").classList.remove("open");
-      document.getElementById("authMsg").textContent = "";
-    }
+    function closeAuthModal() { authModal.classList.remove("open"); authMsg.textContent = ""; }
     function switchAuthTab(tab) {
       const st = loadState();
       authMemberBox.style.display = tab === "member" ? "block" : "none";
@@ -250,27 +244,48 @@
       authTitle.textContent = tab === "register" ? "নতুন সদস্য রেজিস্ট্রেশন" : (tab === "admin" ? (isSetup ? "প্রথমবার অ্যাডমিন সেটআপ" : "অ্যাডমিন লগইন") : "সদস্য লগইন");
     }
 
+    function openAddMemberModal() { addMemberModal.classList.add("open"); }
+    function closeAddMemberModal() { addMemberModal.classList.remove("open"); }
+
     async function doRegister() {
       const name = regName.value.trim(), phone = regPhone.value.trim(), nid = regNid.value.trim(), pass = regPass.value.trim();
       if (!name || !phone || pass.length < 4) { authMsg.textContent = "নাম, ফোন ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।"; return; }
+      const photo = await fileToCompressedDataUrl(regPhoto.files[0]);
+      const nidImg = await fileToCompressedDataUrl(regNidImg.files[0]);
+      const birthImg = await fileToCompressedDataUrl(regBirthImg.files[0]);
       const st = loadState();
-      st.pendingMembers.push({ reqId: Date.now(), name, phone, nid, hash: await sha256(pass) });
+      st.pendingMembers.push({ reqId: Date.now(), name, phone, nid, hash: await sha256(pass), photo, nidImg, birthImg });
       saveState(st);
-      regName.value = regPhone.value = regNid.value = regPass.value = "";
-      authMsg.textContent = "আবেদন জমা হয়েছে। অ্যাডমিন অনুমোদন করলে আইডি পাবেন।";
+      regName.value = regPhone.value = regNid.value = regPass.value = regPhoto.value = regNidImg.value = regBirthImg.value = "";
+      authMsg.textContent = "আবেদন ও ডকুমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করে আইডি দেবেন।";
+    }
+
+    async function doAdminAddMember() {
+      const name = addName.value.trim(), phone = addPhone.value.trim(), nid = addNid.value.trim(), pass = addPass.value.trim() || "123456";
+      const initBal = Number(addInitBalance.value || 0);
+      if (!name || !phone) { alert("নাম ও মোবাইল নম্বর দিন।"); return; }
+      const photo = await fileToCompressedDataUrl(addPhoto.files[0]);
+      const st = loadState();
+      const memberId = `PSS-2026-${String(st.members.length + 1).padStart(3, "0")}`;
+      st.members.push({ id: memberId, name, phone, nid, hash: await sha256(pass), photo, nidImg: "", birthImg: "", balance: initBal });
+      if (initBal > 0) {
+        st.config.totalFund = Number(st.config.totalFund || 0) + initBal;
+        st.ledger.unshift({ id: Date.now(), type: "নতুন সদস্য জমা", memberId, method: "অ্যাডমিন", trxId: "-", amount: initBal, note: `${name} যুক্ত`, time: new Date().toLocaleDateString("bn-BD") });
+      }
+      saveState(st);
+      addName.value = addPhone.value = addNid.value = addPass.value = addPhoto.value = "";
+      addInitBalance.value = "0";
+      closeAddMemberModal();
+      alert(`সদস্য যুক্ত হয়েছে! আইডি: ${memberId}`);
+      render();
     }
 
     async function doMemberLogin() {
       const st = loadState();
-      const id = loginMemberId.value.trim(), h = await sha256(loginMemberPass.value.trim());
-      const m = st.members.find(x => x.id === id && x.hash === h);
+      const m = st.members.find(x => x.id === loginMemberId.value.trim() && x.hash === (await sha256(loginMemberPass.value.trim())));
       if (!m) { authMsg.textContent = "মেম্বার আইডি বা পাসওয়ার্ড সঠিক নয়।"; return; }
       st.session = { role: "member", memberId: m.id };
-      saveState(st);
-      loginMemberPass.value = "";
-      activeTab = "dashboard";
-      closeAuthModal();
-      render();
+      saveState(st); loginMemberPass.value = ""; activeTab = "dashboard"; closeAuthModal(); render();
     }
 
     async function doAdminAuth() {
@@ -280,17 +295,11 @@
       if (!st.adminCreds) {
         if (p1 !== p2) { authMsg.textContent = "দুইটি পাসওয়ার্ড মেলেনি।"; return; }
         st.adminCreds = { id, hash: await sha256(p1) };
-      } else {
-        if (id !== st.adminCreds.id || (await sha256(p1)) !== st.adminCreds.hash) {
-          authMsg.textContent = "অ্যাডমিন আইডি বা পাসওয়ার্ড ভুল।"; return;
-        }
+      } else if (id !== st.adminCreds.id || (await sha256(p1)) !== st.adminCreds.hash) {
+        authMsg.textContent = "অ্যাডমিন আইডি বা পাসওয়ার্ড ভুল।"; return;
       }
       st.session = { role: "admin", memberId: null };
-      saveState(st);
-      adminPassInput.value = adminPass2Input.value = "";
-      activeTab = "dashboard";
-      closeAuthModal();
-      render();
+      saveState(st); adminPassInput.value = adminPass2Input.value = ""; activeTab = "dashboard"; closeAuthModal(); render();
     }
 
     function approveMember(reqId) {
@@ -300,7 +309,7 @@
       const p = st.pendingMembers.splice(idx, 1)[0];
       const memberId = `PSS-2026-${String(st.members.length + 1).padStart(3, "0")}`;
       const eq = Number(st.config.equalizationFee || 0);
-      st.members.push({ id: memberId, name: p.name, phone: p.phone, nid: p.nid || "", hash: p.hash, balance: eq });
+      st.members.push({ id: memberId, name: p.name, phone: p.phone, nid: p.nid || "", hash: p.hash, photo: p.photo || "", nidImg: p.nidImg || "", birthImg: p.birthImg || "", balance: eq });
       st.config.totalFund = Number(st.config.totalFund || 0) + eq;
       st.ledger.unshift({ id: Date.now(), type: "সমতা জমা", memberId, method: "অনুমোদন", trxId: "-", amount: eq, note: `${p.name} যুক্ত`, time: new Date().toLocaleDateString("bn-BD") });
       saveState(st); render();
@@ -316,15 +325,11 @@
       e.preventDefault();
       const st = loadState();
       const mId = st.session.memberId || payMemberId?.value.trim();
-      const method = payMethod.value;
-      const amount = Number(payAmount.value || 0);
-      const trxId = payTrxId.value.trim();
-      if (!mId || !amount || !trxId) { alert("আইডি, টাকার পরিমাণ ও TrxID দিন।"); return; }
+      const method = payMethod.value, amount = Number(payAmount.value || 0), trxId = payTrxId.value.trim();
+      if (!mId || !amount || !trxId) { alert("আইডি, টাকা ও TrxID দিন।"); return; }
       st.pendingPayments.push({ payId: Date.now(), memberId: mId, method, amount, trxId, time: new Date().toLocaleDateString("bn-BD") });
-      saveState(st);
-      payTrxId.value = "";
-      alert("পেমেন্ট যাচাইয়ের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে ব্যালেন্সে যুক্ত হবে।");
-      render();
+      saveState(st); payTrxId.value = "";
+      alert("পেমেন্ট সাবমিট হয়েছে। অ্যাডমিন অনুমোদন করলে ব্যালেন্সে যুক্ত হবে।"); render();
     }
 
     function approvePayment(payId) {
@@ -374,34 +379,36 @@
       st.config.equalizationFee = Number(setEqFee.value || 0);
       st.config.totalFund = Number(setTotalFund.value || 0);
       st.config.notice = setNotice.value.trim() || st.config.notice;
-      saveState(st);
-      alert("নিয়ম ও সেটিংস সেভ হয়েছে!");
-      render();
+      saveState(st); alert("নিয়ম ও সেটিংস সেভ হয়েছে!"); render();
     }
 
     function paymentNumbersCard() {
-      return `
-        <div class="pay-box">
-          <div style="font-weight:800;">টাকা জমা দেওয়ার নম্বর</div>
-          <div class="pay-num">
-            <span><strong>bKash:</strong> ${PAYMENT_NUMBERS.bkash}</span>
-            <button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.bkash}')">কপি</button>
-          </div>
-          <div class="pay-num">
-            <span><strong>Nagad:</strong> ${PAYMENT_NUMBERS.nagad}</span>
-            <button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.nagad}')">কপি</button>
+      return `<div class="pay-box"><div style="font-weight:800;">টাকা জমা দেওয়ার নম্বর</div>
+        <div class="pay-num"><span><strong>bKash:</strong> ${PAYMENT_NUMBERS.bkash}</span><button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.bkash}')">কপি</button></div>
+        <div class="pay-num"><span><strong>Nagad:</strong> ${PAYMENT_NUMBERS.nagad}</span><button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.nagad}')">কপি</button></div>
+      </div>`;
+    }
+
+    function pendingMemberCard(p) {
+      return `<div class="row-item">
+        <div style="flex:1;min-width:220px;">
+          <strong>${p.name}</strong> • ${p.phone}<br><small>NID: ${p.nid || "নেই"}</small>
+          <div class="doc-thumbs">
+            ${p.photo ? `<img src="${p.photo}" title="নিজের ছবি" onclick="openLargeImg(this.src)" />` : ""}
+            ${p.nidImg ? `<img src="${p.nidImg}" title="NID ছবি" onclick="openLargeImg(this.src)" />` : ""}
+            ${p.birthImg ? `<img src="${p.birthImg}" title="জন্মনিবন্ধন" onclick="openLargeImg(this.src)" />` : ""}
           </div>
         </div>
-      `;
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-danger" onclick="rejectMember(${p.reqId})">বাতিল</button>
+          <button class="btn btn-primary" onclick="approveMember(${p.reqId})">অনুমোদন ও আইডি দিন</button>
+        </div>
+      </div>`;
     }
 
     function render() {
       const st = loadState(), c = st.config, role = st.session.role;
-      const ruleLine = [
-        c.fridayEnabled ? `শুক্র ${money(c.fridayAmount)}` : null,
-        c.tuesdayEnabled ? `মঙ্গল ${money(c.tuesdayAmount)}` : null
-      ].filter(Boolean).join(" ও ") || "কিস্তি সাময়িক বন্ধ";
-
+      const ruleLine = [c.fridayEnabled ? `শুক্র ${money(c.fridayAmount)}` : null, c.tuesdayEnabled ? `মঙ্গল ${money(c.tuesdayAmount)}` : null].filter(Boolean).join(" ও ") || "কিস্তি সাময়িক বন্ধ";
       subHeader.textContent = role === "admin" ? "অ্যাডমিন প্যানেল • কন্ট্রোল ড্যাশবোর্ড" : (role === "member" ? `সদস্য অ্যাপ • ${st.session.memberId}` : `নিয়ম: ${ruleLine}`);
       rolePill.textContent = role === "admin" ? `অ্যাডমিন: ${st.adminCreds?.id || ""}` : (role === "member" ? st.session.memberId : "অতিথি");
       authActionBtn.textContent = role === "guest" ? "লগইন" : "লগআউট";
@@ -409,160 +416,99 @@
       const tabs = role === "admin"
         ? [["dashboard","📊","ড্যাশবোর্ড"],["members","👥","সদস্যগণ"],["approvals","✅","অনুমোদন"],["ledger","💳","হিসাব"],["settings","⚙️","সেটিংস"]]
         : [["dashboard","🏠","হোম"],["ledger","🔁","লেনদেন"],["payment","💳","পেমেন্ট"],["admin","👤","অ্যাডমিন"],["profile","⚙️","প্রোফাইল"]];
+      bottomNav.innerHTML = tabs.map(([key, ic, lbl]) => `<button class="nav-item ${activeTab === key ? "active" : ""}" onclick="onTab('${key}')"><span>${ic}</span><span>${lbl}</span></button>`).join("");
 
-      bottomNav.innerHTML = tabs.map(([key, ic, lbl]) => `
-        <button class="nav-item ${activeTab === key ? "active" : ""}" onclick="onTab('${key}')">
-          <span>${ic}</span><span>${lbl}</span>
-        </button>
-      `).join("");
-
-      if (role === "admin") {
-        renderAdminView(st, c);
-      } else {
-        renderMemberOrGuestView(st, c, role);
-      }
+      if (role === "admin") renderAdminView(st, c);
+      else renderMemberOrGuestView(st, c);
     }
 
     function onTab(key) {
       const st = loadState();
-      if (st.session.role !== "admin" && key === "admin") {
-        openAuthModal("admin");
-        return;
-      }
-      activeTab = key;
-      render();
+      if (st.session.role !== "admin" && key === "admin") { openAuthModal("admin"); return; }
+      activeTab = key; render();
     }
 
     function renderAdminView(st, c) {
       if (activeTab === "members") {
-        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">অনুমোদিত সদস্যগণ (${st.members.length})</h3>${
-          st.members.length ? st.members.map(m => `<div class="row-item"><div><strong>${m.id}</strong> • ${m.name}<br><small>${m.phone}</small></div><strong>${money(m.balance)}</strong></div>`).join("") : "<p style='color:var(--muted)'>এখনও কোনো সদস্য নেই।</p>"
+        appRoot.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">সদস্যগণ (${bn(st.members.length)})</h3><button class="btn btn-primary" onclick="openAddMemberModal()">+ নতুন সদস্য</button></div>${
+          st.members.length ? st.members.map(m => `<div class="row-item"><div style="display:flex;gap:8px;align-items:center;">${m.photo ? `<img src="${m.photo}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;" onclick="openLargeImg(this.src)" />` : ""}<div><strong>${m.id}</strong> • ${m.name}<br><small>${m.phone}</small></div></div><strong>${money(m.balance)}</strong></div>`).join("") : "<p style='color:var(--muted)'>এখনও কোনো সদস্য নেই।</p>"
         }</div>`;
         return;
       }
       if (activeTab === "approvals") {
         appRoot.innerHTML = `
-          <div class="card"><h3 style="margin-top:0;">নতুন সদস্য আবেদন (${st.pendingMembers.length})</h3>${
-            st.pendingMembers.length ? st.pendingMembers.map(p => `<div class="row-item"><div><strong>${p.name}</strong><br><small>${p.phone}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectMember(${p.reqId})">বাতিল</button><button class="btn btn-primary" onclick="approveMember(${p.reqId})">অনুমোদন ও আইডি দিন</button></div></div>`).join("") : "<p style='color:var(--muted)'>কোনো আবেদন নেই।</p>"
-          }</div>
-          <div class="card"><h3 style="margin-top:0;">পেন্ডিং পেমেন্ট (${st.pendingPayments.length})</h3>${
-            st.pendingPayments.length ? st.pendingPayments.map(p => `<div class="row-item"><div><strong>${p.memberId}</strong> • ${money(p.amount)}<br><small>${p.method} | TrxID: ${p.trxId}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectPayment(${p.payId})">✕</button><button class="btn btn-primary" onclick="approvePayment(${p.payId})">✓ অনুমোদন</button></div></div>`).join("") : "<p style='color:var(--muted)'>কোনো পেন্ডিং পেমেন্ট নেই।</p>"
-          }</div>`;
+          <div class="card"><h3 style="margin-top:0;">নতুন সদস্য আবেদন (${bn(st.pendingMembers.length)})</h3>${st.pendingMembers.length ? st.pendingMembers.map(pendingMemberCard).join("") : "<p style='color:var(--muted)'>কোনো আবেদন নেই।</p>"}</div>
+          <div class="card"><h3 style="margin-top:0;">পেন্ডিং পেমেন্ট (${bn(st.pendingPayments.length)})</h3>${st.pendingPayments.length ? st.pendingPayments.map(p => `<div class="row-item"><div><strong>${p.memberId}</strong> • ${money(p.amount)}<br><small>${p.method} | TrxID: ${p.trxId}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectPayment(${p.payId})">✕</button><button class="btn btn-primary" onclick="approvePayment(${p.payId})">✓ অনুমোদন</button></div></div>`).join("") : "<p style='color:var(--muted)'>কোনো পেন্ডিং পেমেন্ট নেই।</p>"}</div>`;
         return;
       }
       if (activeTab === "ledger") {
-        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">হিসাবের খাতা</h3>${
-          st.ledger.length ? st.ledger.map(x => `<div class="row-item"><div><strong>${x.type}</strong> • ${x.memberId}<br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"
-        }</div>`;
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">হিসাবের খাতা</h3>${st.ledger.length ? st.ledger.map(x => `<div class="row-item"><div><strong>${x.type}</strong> • ${x.memberId}<br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"}</div>`;
         return;
       }
       if (activeTab === "settings") {
-        appRoot.innerHTML = `
-          <div class="card">
-            <h3 style="margin-top:0;">নিয়ম ও ফান্ড সেটিংস</h3>
-            <div class="grid-2">
-              <label class="row-item"><input type="checkbox" id="setFridayEnabled" ${c.fridayEnabled ? "checked" : ""} /> শুক্রবার চালু</label>
-              <label class="row-item"><input type="checkbox" id="setTuesdayEnabled" ${c.tuesdayEnabled ? "checked" : ""} /> মঙ্গলবার চালু (ক্যানসেল করতে আনচেক)</label>
-            </div>
-            <div class="grid-2" style="margin-top:10px;">
-              <div class="field"><label>শুক্রবার কিস্তি (৳)</label><input id="setFridayAmount" type="number" value="${c.fridayAmount}" /></div>
-              <div class="field"><label>মঙ্গলবার কিস্তি (৳)</label><input id="setTuesdayAmount" type="number" value="${c.tuesdayAmount}" /></div>
-              <div class="field"><label>সমিতির মোট ফান্ড (৳)</label><input id="setTotalFund" type="number" value="${c.totalFund}" /></div>
-              <div class="field"><label>নতুন সদস্য সমতা (৳)</label><input id="setEqFee" type="number" value="${c.equalizationFee}" /></div>
-            </div>
-            <div class="field"><label>নোটিশ</label><textarea id="setNotice" rows="2">${c.notice}</textarea></div>
-            <button class="btn btn-primary" onclick="saveSettings()">নিয়ম সেভ করুন</button>
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">নিয়ম ও ফান্ড সেটিংস</h3>
+          <div class="grid-2">
+            <label class="row-item"><input type="checkbox" id="setFridayEnabled" ${c.fridayEnabled ? "checked" : ""} /> শুক্রবার চালু</label>
+            <label class="row-item"><input type="checkbox" id="setTuesdayEnabled" ${c.tuesdayEnabled ? "checked" : ""} /> মঙ্গলবার চালু (ক্যানসেল করতে আনচেক)</label>
           </div>
-          ${paymentNumbersCard()}`;
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field"><label>শুক্রবার কিস্তি (৳)</label><input id="setFridayAmount" type="number" value="${c.fridayAmount}" /></div>
+            <div class="field"><label>মঙ্গলবার কিস্তি (৳)</label><input id="setTuesdayAmount" type="number" value="${c.tuesdayAmount}" /></div>
+            <div class="field"><label>সমিতির মোট ফান্ড (৳)</label><input id="setTotalFund" type="number" value="${c.totalFund}" /></div>
+            <div class="field"><label>নতুন সদস্য সমতা (৳)</label><input id="setEqFee" type="number" value="${c.equalizationFee}" /></div>
+          </div>
+          <div class="field"><label>নোটিশ</label><textarea id="setNotice" rows="2">${c.notice}</textarea></div>
+          <button class="btn btn-primary" onclick="saveSettings()">নিয়ম সেভ করুন</button></div>${paymentNumbersCard()}`;
         return;
       }
 
       appRoot.innerHTML = `
-        <div class="hero-fund">
-          <div class="sub">সমিতির মোট ফান্ড</div>
-          <div class="amt">${money(c.totalFund)}</div>
-          <div class="meta">সক্রিয় মোট তহবিল • ${bn(st.members.length)} সদস্য</div>
-        </div>
+        <div class="hero-fund"><div style="font-size:0.84rem;opacity:0.9;">সমিতির মোট ফান্ড</div><div class="amt">${money(c.totalFund)}</div><div style="font-size:0.84rem;opacity:0.92;">সক্রিয় মোট তহবিল • ${bn(st.members.length)} সদস্য</div></div>
         <div class="grid-3">
           <div class="mini-stat s-green"><div>মোট সদস্য</div><div class="num">${bn(st.members.length)}</div></div>
           <div class="mini-stat s-warn"><div>পেন্ডিং পেমেন্ট</div><div class="num">${bn(st.pendingPayments.length)}</div></div>
           <div class="mini-stat s-blue"><div>নতুন আবেদন</div><div class="num">${bn(st.pendingMembers.length)}</div></div>
         </div>
         <div class="card quick-grid">
-          <button class="quick-btn" onclick="openAuthModal('register')"><span>+</span>নতুন সদস্য</button>
+          <button class="quick-btn" onclick="openAddMemberModal()"><span>+</span>নতুন সদস্য</button>
           <button class="quick-btn" onclick="activeTab='approvals';render();"><span>✓</span>পেমেন্ট অনুমোদন</button>
-          <button class="quick-btn" onclick="activeTab='dashboard';render();document.getElementById('directBox')?.scrollIntoView({behavior:'smooth'});"><span>↓</span>সরাসরি জমা</button>
-          <button class="quick-btn" onclick="activeTab='dashboard';render();document.getElementById('expenseBox')?.scrollIntoView({behavior:'smooth'});"><span>💸</span>খরচ / লোন</button>
+          <button class="quick-btn" onclick="document.getElementById('directBox')?.scrollIntoView({behavior:'smooth'});"><span>↓</span>সরাসরি জমা</button>
+          <button class="quick-btn" onclick="document.getElementById('expenseBox')?.scrollIntoView({behavior:'smooth'});"><span>💸</span>খরচ / লোন</button>
         </div>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;"><strong>নতুন সদস্য আবেদন যাচাই (${bn(st.pendingMembers.length)})</strong><button class="btn btn-soft" onclick="activeTab='approvals';render();">সব দেখুন</button></div>
-          ${st.pendingMembers.length ? st.pendingMembers.slice(0,3).map(p => `<div class="row-item"><div><strong>${p.name}</strong><br><small>${p.phone}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectMember(${p.reqId})">বাতিল</button><button class="btn btn-primary" onclick="approveMember(${p.reqId})">অনুমোদন ও আইডি দিন</button></div></div>`).join("") : "<p style='color:var(--muted);margin:8px 0 0;'>কোনো নতুন আবেদন নেই।</p>"}
+          ${st.pendingMembers.length ? st.pendingMembers.slice(0,2).map(pendingMemberCard).join("") : "<p style='color:var(--muted);margin:8px 0 0;'>কোনো নতুন আবেদন নেই।</p>"}
         </div>
-        <div class="card" id="directBox">
-          <strong>সরাসরি জমা</strong>
-          <div class="grid-2" style="margin-top:8px;">
-            <input id="dirMemberId" placeholder="মেম্বার আইডি (যেমন PSS-2026-001)" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
-            <input id="dirAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
-          </div>
-          <button class="btn btn-primary" style="margin-top:8px;" onclick="addDirectDeposit()">জমা যোগ করুন</button>
-        </div>
-        <div class="card" id="expenseBox">
-          <strong>খরচ / লোন</strong>
-          <div class="grid-2" style="margin-top:8px;">
-            <input id="expAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
-            <input id="expNote" placeholder="বিবরণ" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
-          </div>
-          <button class="btn btn-danger" style="margin-top:8px;" onclick="addExpense()">খরচ/লোন সেভ করুন</button>
-        </div>
+        <div class="card" id="directBox"><strong>সরাসরি জমা</strong><div class="grid-2" style="margin-top:8px;"><input id="dirMemberId" placeholder="মেম্বার আইডি" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" /><input id="dirAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" /></div><button class="btn btn-primary" style="margin-top:8px;" onclick="addDirectDeposit()">জমা যোগ করুন</button></div>
+        <div class="card" id="expenseBox"><strong>খরচ / লোন</strong><div class="grid-2" style="margin-top:8px;"><input id="expAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" /><input id="expNote" placeholder="বিবরণ" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" /></div><button class="btn btn-danger" style="margin-top:8px;" onclick="addExpense()">খরচ/লোন সেভ করুন</button></div>
         <div class="card">🔔 <strong>নোটিশ:</strong> ${c.notice}</div>
       `;
     }
 
-    function renderMemberOrGuestView(st, c, role) {
+    function renderMemberOrGuestView(st, c) {
       const me = st.members.find(m => m.id === st.session.memberId);
       const myPending = st.pendingPayments.filter(p => p.memberId === (me?.id || "")).reduce((s, x) => s + Number(x.amount || 0), 0);
 
       if (activeTab === "payment") {
-        appRoot.innerHTML = `
-          <div class="card">
-            <h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>
-            ${paymentNumbersCard()}
-            <form onsubmit="submitPayment(event)">
-              ${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" placeholder="PSS-2026-001" required /></div>` : ""}
-              <div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
-              <div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div>
-              <div class="field"><label>TrxID / ট্রানজেকশন আইডি</label><input id="payTrxId" placeholder="যেমন: TRX987654321" required /></div>
-              <button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button>
-            </form>
-          </div>`;
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>${paymentNumbersCard()}<form onsubmit="submitPayment(event)">${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" required /></div>` : ""}<div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div><div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div><div class="field"><label>TrxID</label><input id="payTrxId" required /></div><button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button></form></div>`;
         return;
       }
-
       if (activeTab === "ledger") {
         const list = me ? st.ledger.filter(x => x.memberId === me.id) : st.ledger;
-        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">লেনদেনের তালিকা</h3>${
-          list.length ? list.map(x => `<div class="row-item"><div><strong>${x.type}</strong><br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"
-        }</div>`;
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">লেনদেনের তালিকা</h3>${list.length ? list.map(x => `<div class="row-item"><div><strong>${x.type}</strong><br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"}</div>`;
         return;
       }
-
       if (activeTab === "profile") {
-        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">প্রোফাইল</h3>${
-          me ? `<p><strong>নাম:</strong> ${me.name}</p><p><strong>আইডি:</strong> ${me.id}</p><p><strong>ফোন:</strong> ${me.phone}</p><p><strong>মোট সঞ্চয়:</strong> ${money(me.balance)}</p>` : `<p style="color:var(--muted);">লগইন করলে আপনার সদস্য প্রোফাইল দেখা যাবে।</p><button class="btn btn-primary" onclick="openAuthModal('member')">সদস্য লগইন</button>`
-        }</div>`;
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">প্রোফাইল</h3>${me ? `<p><strong>নাম:</strong> ${me.name}</p><p><strong>আইডি:</strong> ${me.id}</p><p><strong>ফোন:</strong> ${me.phone}</p><p><strong>মোট সঞ্চয়:</strong> ${money(me.balance)}</p>` : `<p style="color:var(--muted);">লগইন করলে প্রোফাইল দেখা যাবে।</p><button class="btn btn-primary" onclick="openAuthModal('member')">সদস্য লগইন</button><button class="btn btn-accent" style="margin-left:6px;" onclick="openAuthModal('register')">রেজিস্ট্রেশন</button>`}</div>`;
         return;
       }
 
       appRoot.innerHTML = `
         <div class="card" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;display:flex;justify-content:space-between;align-items:center;">
-          <div><div style="font-size:1.1rem;font-weight:800;">${me ? me.name : "প্রগতি সঞ্চয় সমিতি"}</div><div style="font-size:0.82rem;opacity:0.9;">${me ? `আইডি: ${me.id}` : "সদস্য অ্যাপ"}</div></div>
+          <div style="display:flex;gap:10px;align-items:center;">${me?.photo ? `<img src="${me.photo}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />` : ""}<div><div style="font-size:1.1rem;font-weight:800;">${me ? me.name : "প্রগতি সঞ্চয় সমিতি"}</div><div style="font-size:0.82rem;opacity:0.9;">${me ? `আইডি: ${me.id}` : "সদস্য অ্যাপ"}</div></div></div>
           <span class="role-pill">${me ? "সক্রিয় সদস্য" : "অতিথি"}</span>
         </div>
-        <div class="hero-fund">
-          <div class="sub">সমিতির মোট ফান্ড</div>
-          <div class="amt">${money(c.totalFund)}</div>
-          <div class="meta">সর্বমোট সঞ্চিত তহবিল</div>
-        </div>
+        <div class="hero-fund"><div style="font-size:0.84rem;opacity:0.9;">সমিতির মোট ফান্ড</div><div class="amt">${money(c.totalFund)}</div><div style="font-size:0.84rem;opacity:0.92;">সর্বমোট সঞ্চিত তহবিল</div></div>
         <div class="grid-2">
           <div class="mini-stat s-green"><div>আমার মোট সঞ্চয়</div><div class="num">${money(me ? me.balance : 0)}</div></div>
           <div class="mini-stat s-warn"><div>পেন্ডিং যাচাই (bKash/Nagad)</div><div class="num">${money(myPending)}</div></div>
@@ -575,19 +521,7 @@
           </div>
           <div style="margin-top:8px;font-size:0.84rem;color:var(--muted);">🔔 ${c.notice}</div>
         </div>
-        <div class="card">
-          <h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>
-          ${paymentNumbersCard()}
-          <form onsubmit="submitPayment(event)">
-            ${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" placeholder="PSS-2026-001" required /></div>` : ""}
-            <div class="grid-2">
-              <div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
-              <div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div>
-            </div>
-            <div class="field"><label>TrxID / ট্রানজেকশন আইডি</label><input id="payTrxId" placeholder="যেমন: TRX987654321" required /></div>
-            <button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button>
-          </form>
-        </div>
+        <div class="card"><h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>${paymentNumbersCard()}<form onsubmit="submitPayment(event)">${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" required /></div>` : ""}<div class="grid-2"><div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div><div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div></div><div class="field"><label>TrxID</label><input id="payTrxId" required /></div><button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button></form></div>
       `;
     }
 
