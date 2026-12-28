@@ -78,7 +78,6 @@
   <main class="wrap" id="appRoot"></main>
   <nav class="bottom-nav" id="bottomNav"></nav>
 
-  <!-- লগইন / রেজিস্ট্রেশন / প্রথমবার অ্যাডমিন সেটআপ মডাল -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -120,7 +119,6 @@
     </div>
   </div>
 
-  <!-- অ্যাডমিন নিজে থেকে নতুন সদস্য যুক্ত করার মডাল -->
   <div class="modal-backdrop" id="addMemberModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -137,7 +135,6 @@
     </div>
   </div>
 
-  <!-- ছবি বড় করে দেখার মডাল -->
   <div class="modal-backdrop" id="imgModal" onclick="this.classList.remove('open')">
     <div class="modal" style="text-align:center;" onclick="event.stopPropagation()">
       <img id="imgPreviewLarge" style="max-width:100%;border-radius:12px;" alt="ডকুমেন্ট" />
@@ -146,7 +143,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pss_full_portal_v2";
+    const STORAGE_KEY = "pss_full_portal_v3";
     const PAYMENT_NUMBERS = { bkash: "01761298467", nagad: "01821453399" };
 
     const INITIAL_STATE = {
@@ -164,6 +161,10 @@
       ledger: []
     };
 
+    function cloneInitial() {
+      return JSON.parse(JSON.stringify(INITIAL_STATE));
+    }
+
     let activeTab = "dashboard";
     const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
     const money = n => `৳${bn(Number(n || 0).toLocaleString("en-US"))}`;
@@ -172,7 +173,7 @@
       try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
         return {
-          ...INITIAL_STATE, ...(s || {}),
+          ...cloneInitial(), ...(s || {}),
           session: { ...INITIAL_STATE.session, ...((s && s.session) || {}) },
           config: { ...INITIAL_STATE.config, ...((s && s.config) || {}) },
           pendingMembers: Array.isArray(s && s.pendingMembers) ? s.pendingMembers : [],
@@ -180,7 +181,7 @@
           pendingPayments: Array.isArray(s && s.pendingPayments) ? s.pendingPayments : [],
           ledger: Array.isArray(s && s.ledger) ? s.ledger : []
         };
-      } catch { return structuredClone(INITIAL_STATE); }
+      } catch { return cloneInitial(); }
     }
     function saveState(st) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
@@ -188,8 +189,11 @@
     }
 
     async function sha256(str) {
-      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, "0")).join("");
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return "plain:" + btoa(unescape(encodeURIComponent(str)));
     }
 
     function fileToCompressedDataUrl(file, maxW = 640, quality = 0.72) {
@@ -525,7 +529,7 @@
       `;
     }
 
-    render();
+    try { render(); } catch (e) { appRoot.innerHTML = `<div class="card">লোড হতে সমস্যা হয়েছে: ${e.message}</div>`; }
   </script>
 </body>
 </html>
