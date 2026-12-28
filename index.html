@@ -7,350 +7,591 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f3f6f4; --card: #ffffff; --primary: #0f5132; --primary-dark: #093621;
-      --accent: #f4b400; --text: #1f2933; --muted: #52606d; --border: #dce5e0;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --primary: #0f5f3c;
+      --primary-dark: #073d26;
+      --accent: #f4b400;
+      --text: #18221d;
+      --muted: #5a6961;
+      --border: #dce6e0;
+      --danger: #b91c1c;
+      --warn-bg: #fff8e6;
+      --info-bg: #eef6ff;
+      --ok-bg: #e8f5ee;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #fff; }
-    .brand h1 { margin: 0; font-size: 1.2rem; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    button { border: none; border-radius: 8px; padding: 8px 13px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
-    .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-    .btn-accent { background: var(--accent); color: #111; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Hind Siliguri", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .brand h1 { margin: 0; font-size: 1.05rem; }
+    .brand p { margin: 1px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eef3f0; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .icon-btn {
+      background: #eef3f0; color: var(--text); border: none; border-radius: 10px;
+      padding: 8px 10px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    .wrap { max-width: 680px; margin: 14px auto; padding: 0 12px; display: grid; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .hero-fund {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; border-radius: 16px; padding: 16px;
+    }
+    .hero-fund .sub { font-size: 0.84rem; opacity: 0.9; }
+    .hero-fund .amt { font-size: 2rem; font-weight: 900; margin: 4px 0; }
+    .hero-fund .meta { font-size: 0.84rem; opacity: 0.92; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mini-stat { border-radius: 12px; padding: 11px; border: 1px solid var(--border); text-align: center; }
+    .mini-stat .num { font-size: 1.35rem; font-weight: 800; margin-top: 3px; }
+    .s-green { background: var(--ok-bg); }
+    .s-warn { background: var(--warn-bg); }
+    .s-blue { background: var(--info-bg); }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .quick-btn {
+      background: #f7faf8; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer; font-size: 0.8rem; font-weight: 700;
+    }
+    .quick-btn span { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+    .row-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn { border: none; border-radius: 10px; padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: #e6ece8; color: var(--text); }
-    .btn-danger { background: #b91c1c; color: #fff; }
-    main { max-width: 820px; margin: 16px auto; padding: 0 14px 40px; display: grid; gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .notice-tag { display: inline-block; background: #fff3cd; color: #7a4f01; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-    .stat-box { border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
-    .stat-fund { background: #eaf7ef; }
-    .stat-eq { background: #fff9e6; }
-    .stat-val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; color: var(--primary-dark); }
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .btn-accent { background: var(--accent); color: #111; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-soft { background: #eef3f0; color: var(--text); }
+    .pay-box {
+      background: #f4f9f6; border: 1px solid #c7ddd0; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .pay-num { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 0.92rem; }
     .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; }
-    .msg { margin-top: 8px; font-size: 0.88rem; font-weight: 600; color: var(--primary); }
+    .field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem;
+    }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 30;
+    }
+    .nav-item {
+      background: none; border: none; padding: 8px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 0.74rem; font-weight: 700;
+    }
+    .nav-item.active { color: var(--primary-dark); background: #eef7f2; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.48);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; padding: 16px; max-height: 90vh; overflow: auto; }
+    .msg { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); margin-top: 6px; }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <div class="brand">
       <img src="logo.png" alt="লোগো" onerror="this.style.display='none'" />
       <div>
         <h1>প্রগতি সঞ্চয় সমিতি</h1>
-        <p id="headerRuleText">সঞ্চয়ে শক্তি, অগ্রগতিতে সমৃদ্ধি • শুধু শুক্র ৩০০ টাকা</p>
+        <p id="subHeader">সঞ্চয়ে শক্তি, অগ্রগতিতে সমৃদ্ধি</p>
       </div>
     </div>
-    <div class="nav-actions">
-      <button class="btn-outline" onclick="openPanel('memberLogin')">লগইন</button>
-      <button class="btn-accent" onclick="openPanel('register')">নতুন সদস্য রেজিস্ট্রেশন</button>
-      <button class="btn-outline" onclick="openPanel('adminLogin')">এডমিন লগইন</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="role-pill" id="rolePill">অতিথি</span>
+      <button class="icon-btn" id="authActionBtn" onclick="openAuthModal()">লগইন</button>
     </div>
   </header>
 
-  <main>
-    <section class="card">
-      <span class="notice-tag">নোটিশ</span>
-      <div id="noticeText">শুধুমাত্র শুক্রবার ৩০০ টাকা কিস্তি পরিশোধ করুন। নতুন সদস্যকে বর্তমান সমতা জমা দিয়ে যুক্ত হতে হবে।</div>
-    </section>
+  <main class="wrap" id="appRoot"></main>
 
-    <section class="card">
-      <div class="stats">
-        <div class="stat-box stat-fund">
-          <div>সমিতির মোট ফান্ড</div>
-          <div class="stat-val" id="totalFundText">৳০</div>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- লগইন / রেজিস্ট্রেশন / প্রথমবার অ্যাডমিন সেটআপ মডাল -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;" id="authTitle">প্রবেশ করুন</h3>
+        <button class="btn btn-soft" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="btn btn-soft" id="tabMemberLogin" onclick="switchAuthTab('member')">সদস্য লগইন</button>
+        <button class="btn btn-soft" id="tabRegister" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
+        <button class="btn btn-soft" id="tabAdmin" onclick="switchAuthTab('admin')">অ্যাডমিন</button>
+      </div>
+
+      <div id="authMemberBox">
+        <div class="field"><label>মেম্বার আইডি</label><input id="loginMemberId" placeholder="আপনার আইডি" /></div>
+        <div class="field"><label>পাসওয়ার্ড</label><input id="loginMemberPass" type="password" /></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="doMemberLogin()">সদস্য লগইন</button>
+      </div>
+
+      <div id="authRegisterBox" style="display:none;">
+        <div class="field"><label>পূর্ণ নাম</label><input id="regName" /></div>
+        <div class="field"><label>মোবাইল নম্বর</label><input id="regPhone" /></div>
+        <div class="field"><label>NID নম্বর</label><input id="regNid" /></div>
+        <div class="field"><label>পাসওয়ার্ড (নিজে সেট করুন)</label><input id="regPass" type="password" /></div>
+        <button class="btn btn-accent" style="width:100%;" onclick="doRegister()">আবেদন পাঠান</button>
+      </div>
+
+      <div id="authAdminBox" style="display:none;">
+        <div class="field"><label>অ্যাডমিন আইডি</label><input id="adminIdInput" placeholder="অ্যাডমিন আইডি" /></div>
+        <div class="field"><label>পাসওয়ার্ড</label><input id="adminPassInput" type="password" /></div>
+        <div class="field" id="adminPass2Wrap" style="display:none;">
+          <label>পাসওয়ার্ড নিশ্চিত করুন</label><input id="adminPass2Input" type="password" />
         </div>
-        <div class="stat-box stat-eq">
-          <div>নতুন সদস্যের সমতা জমা</div>
-          <div class="stat-val" id="equalizationText">৳৫০০</div>
-        </div>
+        <button class="btn btn-primary" style="width:100%;" id="adminSubmitBtn" onclick="doAdminAuth()">প্রবেশ করুন</button>
       </div>
-      <div style="margin-top:10px;font-size:0.86rem;color:var(--muted);">
-        শুধুমাত্র অনুমোদিত সদস্য ও অ্যাডমিন নিজস্ব আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করতে পারবেন।
-      </div>
-    </section>
-
-    <!-- সদস্য লগইন -->
-    <section class="card panel" id="memberLogin">
-      <h3>সদস্য লগইন</h3>
-      <div class="field"><label>মেম্বার আইডি</label><input id="mId" placeholder="আপনার মেম্বার আইডি" /></div>
-      <div class="field"><label>পাসওয়ার্ড</label><input id="mPass" type="password" placeholder="পাসওয়ার্ড" /></div>
-      <button class="btn-primary" onclick="loginMember()">প্রবেশ করুন</button>
-      <div class="msg" id="memberMsg"></div>
-    </section>
-
-    <!-- নতুন সদস্য রেজিস্ট্রেশন -->
-    <section class="card panel" id="register">
-      <h3>নতুন সদস্য রেজিস্ট্রেশন</h3>
-      <div class="field"><label>পূর্ণ নাম</label><input id="rName" /></div>
-      <div class="field"><label>মোবাইল নম্বর</label><input id="rPhone" /></div>
-      <div class="field"><label>পাসওয়ার্ড (নিজে সেট করুন)</label><input id="rPass" type="password" /></div>
-      <button class="btn-accent" onclick="submitReg()">আবেদন পাঠান</button>
-      <div class="msg" id="regMsg"></div>
-    </section>
-
-    <!-- এডমিন লগইন / প্রথমবার সেটআপ -->
-    <section class="card panel" id="adminLogin">
-      <h3 id="adminAuthTitle">এডমিন লগইন</h3>
-      <div class="field"><label>অ্যাডমিন আইডি</label><input id="aId" placeholder="অ্যাডমিন আইডি" /></div>
-      <div class="field"><label>পাসওয়ার্ড</label><input id="aPass" type="password" placeholder="পাসওয়ার্ড" /></div>
-      <div class="field" id="adminConfirmWrap" style="display:none;">
-        <label>পাসওয়ার্ড নিশ্চিত করুন</label><input id="aPass2" type="password" placeholder="আবার লিখুন" />
-      </div>
-      <button class="btn-primary" id="adminAuthBtn" onclick="submitAdminAuth()">প্রবেশ করুন</button>
-      <div class="msg" id="adminLoginMsg"></div>
-    </section>
-
-    <!-- এডমিন প্যানেল -->
-    <section class="card panel" id="adminPanel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;">অ্যাডমিন প্যানেল</h3>
-        <button class="btn-secondary" onclick="logoutAdmin()">লগআউট</button>
-      </div>
-
-      <h4 style="margin:14px 0 6px;">পেন্ডিং সদস্য আবেদন (অ্যাপ্রুভাল)</h4>
-      <div id="pendingList"></div>
-
-      <h4 style="margin:14px 0 6px;">অনুমোদিত সদস্য তালিকা</h4>
-      <div id="approvedList"></div>
-
-      <h4 style="margin:16px 0 6px;">নিয়ম ও ফান্ড সেটিংস</h4>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-        <label><input type="checkbox" id="ruleFriday" /> শুক্রবার চালু</label>
-        <label><input type="checkbox" id="ruleTuesday" /> মঙ্গলবার চালু (ক্যানসেল করতে আনচেক করুন)</label>
-      </div>
-      <div class="stats">
-        <div class="field"><label>শুক্রবারের টাকা (৳)</label><input id="fridayAmount" type="number" /></div>
-        <div class="field"><label>মঙ্গলবারের টাকা (৳)</label><input id="tuesdayAmount" type="number" /></div>
-        <div class="field"><label>মোট ফান্ড (৳)</label><input id="fundInput" type="number" /></div>
-        <div class="field"><label>নতুন সদস্যের সমতা জমা (৳)</label><input id="eqInput" type="number" /></div>
-      </div>
-      <div class="field"><label>নোটিশ</label><textarea id="noticeInput" rows="2"></textarea></div>
-      <button class="btn-primary" onclick="saveRules()">নিয়ম সেভ করুন</button>
-      <div class="msg" id="adminSaveMsg"></div>
-
-      <h4 style="margin:18px 0 6px;">অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h4>
-      <div class="stats">
-        <div class="field"><label>নতুন অ্যাডমিন আইডি</label><input id="newAdminId" /></div>
-        <div class="field"><label>নতুন পাসওয়ার্ড</label><input id="newAdminPass" type="password" /></div>
-      </div>
-      <button class="btn-secondary" onclick="updateAdminCreds()">আইডি/পাসওয়ার্ড আপডেট করুন</button>
-      <div class="msg" id="adminCredMsg"></div>
-    </section>
-  </main>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </div>
 
   <script>
-    const KEY = "pss_portal_v3";
-    const DEFAULT_STATE = {
-      admin: null, // { id, hash } - প্রথমবার সেট হবে
+    const STORAGE_KEY = "pss_full_portal_v1";
+    const PAYMENT_NUMBERS = {
+      bkash: "01761298467",
+      nagad: "01821453399"
+    };
+
+    const INITIAL_STATE = {
+      session: { role: "guest", memberId: null }, // "guest" | "member" | "admin"
+      adminCreds: null, // প্রথমবার সেট হবে (কোনো ডেমো নেই)
       config: {
-        fridayEnabled: true, tuesdayEnabled: false,
-        fridayAmount: 300, tuesdayAmount: 200,
-        totalFund: 0, equalization: 500,
-        notice: "শুধুমাত্র শুক্রবার ৩০০ টাকা কিস্তি পরিশোধ করুন। নতুন সদস্যকে বর্তমান সমতা জমা দিয়ে যুক্ত হতে হবে।"
+        totalFund: 0,
+        equalizationFee: 500,
+        fridayEnabled: true,
+        fridayAmount: 300,
+        tuesdayEnabled: false,
+        tuesdayAmount: 200,
+        notice: "শুধুমাত্র শুক্রবার ৩০০ টাকা কিস্তি পরিশোধ করুন। নতুন সদস্যকে সমতা জমা দিয়ে যুক্ত হতে হবে।"
       },
-      pending: [],
-      members: []
+      pendingMembers: [],
+      members: [],
+      pendingPayments: [],
+      ledger: [] // { id, type, memberId, method, trxId, amount, note, time }
     };
 
-    const bn = s => String(s).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-    const loadState = () => {
+    let activeTab = "dashboard";
+
+    const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+    const money = n => `৳${bn(Number(n || 0).toLocaleString("en-US"))}`;
+
+    function loadState() {
       try {
-        const raw = JSON.parse(localStorage.getItem(KEY));
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
         return {
-          ...DEFAULT_STATE,
-          ...(raw || {}),
-          config: { ...DEFAULT_STATE.config, ...((raw && raw.config) || {}) },
-          pending: Array.isArray(raw && raw.pending) ? raw.pending : [],
-          members: Array.isArray(raw && raw.members) ? raw.members : []
+          ...INITIAL_STATE,
+          ...(s || {}),
+          session: { ...INITIAL_STATE.session, ...((s && s.session) || {}) },
+          config: { ...INITIAL_STATE.config, ...((s && s.config) || {}) },
+          pendingMembers: Array.isArray(s && s.pendingMembers) ? s.pendingMembers : [],
+          members: Array.isArray(s && s.members) ? s.members : [],
+          pendingPayments: Array.isArray(s && s.pendingPayments) ? s.pendingPayments : [],
+          ledger: Array.isArray(s && s.ledger) ? s.ledger : []
         };
-      } catch { return structuredClone(DEFAULT_STATE); }
-    };
-    const saveState = st => localStorage.setItem(KEY, JSON.stringify(st));
+      } catch { return structuredClone(INITIAL_STATE); }
+    }
+    function saveState(st) { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
 
-    async function hashPass(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    async function sha256(str) {
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function openPanel(id) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (id === "adminLogin") syncAdminAuthUI();
-      if (id === "adminPanel") renderAdminLists();
+    function copyText(val) {
+      navigator.clipboard?.writeText(val);
+      alert(`কপি হয়েছে: ${val}`);
     }
 
-    function syncAdminAuthUI() {
+    function openAuthModal(defaultTab = null) {
       const st = loadState();
-      const isSetup = !st.admin;
-      adminAuthTitle.textContent = isSetup ? "প্রথমবার অ্যাডমিন আইডি ও পাসওয়ার্ড সেট করুন" : "এডমিন লগইন";
-      adminConfirmWrap.style.display = isSetup ? "block" : "none";
-      adminAuthBtn.textContent = isSetup ? "সেভ ও প্রবেশ করুন" : "প্রবেশ করুন";
-      adminLoginMsg.textContent = isSetup ? "সতর্কতা: এটি এই ব্রাউজারে আপনার গোপন অ্যাডমিন ক্রেডেনশিয়াল হিসেবে সেভ হবে।" : "";
-    }
-
-    function renderAll() {
-      const st = loadState(), c = st.config;
-      const parts = [];
-      if (c.fridayEnabled) parts.push(`শুক্র ${bn(c.fridayAmount)} টাকা`);
-      if (c.tuesdayEnabled) parts.push(`মঙ্গল ${bn(c.tuesdayAmount)} টাকা`);
-      headerRuleText.textContent = `সঞ্চয়ে শক্তি, অগ্রগতিতে সমৃদ্ধি • ${parts.join(" ও ") || "কিস্তি সাময়িক বন্ধ"}`;
-      noticeText.textContent = c.notice;
-      totalFundText.textContent = `৳${bn(c.totalFund)}`;
-      equalizationText.textContent = `৳${bn(c.equalization)}`;
-
-      ruleFriday.checked = c.fridayEnabled;
-      ruleTuesday.checked = c.tuesdayEnabled;
-      fridayAmount.value = c.fridayAmount;
-      tuesdayAmount.value = c.tuesdayAmount;
-      fundInput.value = c.totalFund;
-      eqInput.value = c.equalization;
-      noticeInput.value = c.notice;
-      if (st.admin) newAdminId.value = st.admin.id;
-    }
-
-    async function submitReg() {
-      const name = rName.value.trim(), phone = rPhone.value.trim(), pass = rPass.value.trim();
-      if (!name || !phone || pass.length < 4) {
-        regMsg.textContent = "নাম, মোবাইল নম্বর এবং কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।";
-        return;
-      }
-      const st = loadState();
-      st.pending.push({ reqId: Date.now(), name, phone, hash: await hashPass(pass) });
-      saveState(st);
-      rName.value = rPhone.value = rPass.value = "";
-      regMsg.textContent = "আবেদন জমা হয়েছে। অ্যাডমিন অ্যাপ্রুভ করলে আইডি সক্রিয় হবে।";
-    }
-
-    async function submitAdminAuth() {
-      const id = aId.value.trim(), pass = aPass.value.trim(), pass2 = aPass2.value.trim();
-      const st = loadState();
-      if (!id || pass.length < 6) {
-        adminLoginMsg.textContent = "অ্যাডমিন আইডি ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
-        return;
-      }
-      if (!st.admin) {
-        if (pass !== pass2) {
-          adminLoginMsg.textContent = "দুইটি পাসওয়ার্ড মেলেনি।";
-          return;
-        }
-        st.admin = { id, hash: await hashPass(pass) };
+      if (st.session.role !== "guest") {
+        st.session = { role: "guest", memberId: null };
         saveState(st);
-        aPass.value = aPass2.value = "";
-        renderAll();
-        openPanel("adminPanel");
+        activeTab = "dashboard";
+        render();
         return;
       }
-      const h = await hashPass(pass);
-      if (id === st.admin.id && h === st.admin.hash) {
-        aPass.value = aPass2.value = "";
-        adminLoginMsg.textContent = "";
-        renderAll();
-        openPanel("adminPanel");
-      } else {
-        adminLoginMsg.textContent = "অ্যাডমিন আইডি বা পাসওয়ার্ড ভুল।";
-      }
+      document.getElementById("authModal").classList.add("open");
+      switchAuthTab(defaultTab || (st.adminCreds ? "member" : "admin"));
     }
-
-    function logoutAdmin() {
-      aPass.value = aPass2.value = "";
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+      document.getElementById("authMsg").textContent = "";
     }
-
-    function renderAdminLists() {
+    function switchAuthTab(tab) {
       const st = loadState();
-      pendingList.innerHTML = st.pending.length ? st.pending.map(p => `
-        <div class="item-row">
-          <div><strong>${p.name}</strong> • ${p.phone}</div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-primary" onclick="approveMember(${p.reqId})">অ্যাপ্রুভ</button>
-            <button class="btn-danger" onclick="rejectMember(${p.reqId})">রিজেক্ট</button>
-          </div>
-        </div>
-      `).join("") : "<div style='color:var(--muted);'>কোনো পেন্ডিং আবেদন নেই।</div>";
+      authMemberBox.style.display = tab === "member" ? "block" : "none";
+      authRegisterBox.style.display = tab === "register" ? "block" : "none";
+      authAdminBox.style.display = tab === "admin" ? "block" : "none";
+      const isSetup = !st.adminCreds;
+      adminPass2Wrap.style.display = isSetup ? "block" : "none";
+      adminSubmitBtn.textContent = isSetup ? "অ্যাডমিন সেট ও প্রবেশ করুন" : "অ্যাডমিন লগইন";
+      authTitle.textContent = tab === "register" ? "নতুন সদস্য রেজিস্ট্রেশন" : (tab === "admin" ? (isSetup ? "প্রথমবার অ্যাডমিন সেটআপ" : "অ্যাডমিন লগইন") : "সদস্য লগইন");
+    }
 
-      approvedList.innerHTML = st.members.length ? st.members.map(m => `
-        <div class="item-row">
-          <div><strong>${m.id}</strong> — ${m.name} (${m.phone}) • জমা: ৳${bn(m.balance || 0)}</div>
-          <button class="btn-secondary" onclick="addInstallment('${m.id}')">+ কিস্তি জমা</button>
-        </div>
-      `).join("") : "<div style='color:var(--muted);'>এখনও কোনো অনুমোদিত সদস্য নেই।</div>";
+    async function doRegister() {
+      const name = regName.value.trim(), phone = regPhone.value.trim(), nid = regNid.value.trim(), pass = regPass.value.trim();
+      if (!name || !phone || pass.length < 4) { authMsg.textContent = "নাম, ফোন ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।"; return; }
+      const st = loadState();
+      st.pendingMembers.push({ reqId: Date.now(), name, phone, nid, hash: await sha256(pass) });
+      saveState(st);
+      regName.value = regPhone.value = regNid.value = regPass.value = "";
+      authMsg.textContent = "আবেদন জমা হয়েছে। অ্যাডমিন অনুমোদন করলে আইডি পাবেন।";
+    }
+
+    async function doMemberLogin() {
+      const st = loadState();
+      const id = loginMemberId.value.trim(), h = await sha256(loginMemberPass.value.trim());
+      const m = st.members.find(x => x.id === id && x.hash === h);
+      if (!m) { authMsg.textContent = "মেম্বার আইডি বা পাসওয়ার্ড সঠিক নয়।"; return; }
+      st.session = { role: "member", memberId: m.id };
+      saveState(st);
+      loginMemberPass.value = "";
+      activeTab = "dashboard";
+      closeAuthModal();
+      render();
+    }
+
+    async function doAdminAuth() {
+      const st = loadState();
+      const id = adminIdInput.value.trim(), p1 = adminPassInput.value.trim(), p2 = adminPass2Input.value.trim();
+      if (!id || p1.length < 6) { authMsg.textContent = "অ্যাডমিন আইডি ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"; return; }
+      if (!st.adminCreds) {
+        if (p1 !== p2) { authMsg.textContent = "দুইটি পাসওয়ার্ড মেলেনি।"; return; }
+        st.adminCreds = { id, hash: await sha256(p1) };
+      } else {
+        if (id !== st.adminCreds.id || (await sha256(p1)) !== st.adminCreds.hash) {
+          authMsg.textContent = "অ্যাডমিন আইডি বা পাসওয়ার্ড ভুল।"; return;
+        }
+      }
+      st.session = { role: "admin", memberId: null };
+      saveState(st);
+      adminPassInput.value = adminPass2Input.value = "";
+      activeTab = "dashboard";
+      closeAuthModal();
+      render();
     }
 
     function approveMember(reqId) {
       const st = loadState();
-      const idx = st.pending.findIndex(p => p.reqId === reqId);
+      const idx = st.pendingMembers.findIndex(p => p.reqId === reqId);
       if (idx < 0) return;
-      const p = st.pending.splice(idx, 1)[0];
-      const newId = `PSS-2026-${String(st.members.length + 1).padStart(3, "0")}`;
-      st.members.push({ id: newId, name: p.name, phone: p.phone, hash: p.hash, balance: Number(st.config.equalization) || 0 });
-      st.config.totalFund = (Number(st.config.totalFund) || 0) + (Number(st.config.equalization) || 0);
-      saveState(st);
-      renderAll(); renderAdminLists();
+      const p = st.pendingMembers.splice(idx, 1)[0];
+      const memberId = `PSS-2026-${String(st.members.length + 1).padStart(3, "0")}`;
+      const eq = Number(st.config.equalizationFee || 0);
+      st.members.push({ id: memberId, name: p.name, phone: p.phone, nid: p.nid || "", hash: p.hash, balance: eq });
+      st.config.totalFund = Number(st.config.totalFund || 0) + eq;
+      st.ledger.unshift({ id: Date.now(), type: "সমতা জমা", memberId, method: "অনুমোদন", trxId: "-", amount: eq, note: `${p.name} যুক্ত`, time: new Date().toLocaleDateString("bn-BD") });
+      saveState(st); render();
     }
 
     function rejectMember(reqId) {
       const st = loadState();
-      st.pending = st.pending.filter(p => p.reqId !== reqId);
-      saveState(st); renderAdminLists();
+      st.pendingMembers = st.pendingMembers.filter(p => p.reqId !== reqId);
+      saveState(st); render();
     }
 
-    function addInstallment(memberId) {
+    function submitPayment(e) {
+      e.preventDefault();
       const st = loadState();
-      const amt = st.config.fridayEnabled ? Number(st.config.fridayAmount) : Number(st.config.tuesdayAmount);
+      const mId = st.session.memberId || payMemberId?.value.trim();
+      const method = payMethod.value;
+      const amount = Number(payAmount.value || 0);
+      const trxId = payTrxId.value.trim();
+      if (!mId || !amount || !trxId) { alert("আইডি, টাকার পরিমাণ ও TrxID দিন।"); return; }
+      st.pendingPayments.push({ payId: Date.now(), memberId: mId, method, amount, trxId, time: new Date().toLocaleDateString("bn-BD") });
+      saveState(st);
+      payTrxId.value = "";
+      alert("পেমেন্ট যাচাইয়ের জন্য পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে ব্যালেন্সে যুক্ত হবে।");
+      render();
+    }
+
+    function approvePayment(payId) {
+      const st = loadState();
+      const idx = st.pendingPayments.findIndex(p => p.payId === payId);
+      if (idx < 0) return;
+      const p = st.pendingPayments.splice(idx, 1)[0];
+      const m = st.members.find(x => x.id === p.memberId);
+      if (m) m.balance = Number(m.balance || 0) + Number(p.amount);
+      st.config.totalFund = Number(st.config.totalFund || 0) + Number(p.amount);
+      st.ledger.unshift({ id: Date.now(), type: "কিস্তি জমা", memberId: p.memberId, method: p.method, trxId: p.trxId, amount: p.amount, note: "অনুমোদিত", time: p.time });
+      saveState(st); render();
+    }
+
+    function rejectPayment(payId) {
+      const st = loadState();
+      st.pendingPayments = st.pendingPayments.filter(p => p.payId !== payId);
+      saveState(st); render();
+    }
+
+    function addDirectDeposit() {
+      const st = loadState();
+      const memberId = dirMemberId.value.trim(), amount = Number(dirAmount.value || 0);
       const m = st.members.find(x => x.id === memberId);
-      if (!m || !amt) return;
-      m.balance = (m.balance || 0) + amt;
-      st.config.totalFund = (Number(st.config.totalFund) || 0) + amt;
-      saveState(st); renderAll(); renderAdminLists();
+      if (!m || !amount) { alert("সঠিক মেম্বার আইডি ও টাকা দিন।"); return; }
+      m.balance = Number(m.balance || 0) + amount;
+      st.config.totalFund = Number(st.config.totalFund || 0) + amount;
+      st.ledger.unshift({ id: Date.now(), type: "সরাসরি জমা", memberId, method: "অ্যাডমিন", trxId: "-", amount, note: "সরাসরি জমা", time: new Date().toLocaleDateString("bn-BD") });
+      saveState(st); render();
     }
 
-    async function loginMember() {
+    function addExpense() {
       const st = loadState();
-      const h = await hashPass(mPass.value.trim());
-      const m = st.members.find(x => x.id === mId.value.trim() && x.hash === h);
-      memberMsg.textContent = m ? `স্বাগতম ${m.name}! আপনার জমা: ৳${bn(m.balance || 0)}` : "আইডি বা পাসওয়ার্ড মিলেনি।";
+      const amount = Number(expAmount.value || 0), note = expNote.value.trim() || "খরচ/লোন";
+      if (!amount) { alert("খরচের পরিমাণ দিন।"); return; }
+      st.config.totalFund = Math.max(0, Number(st.config.totalFund || 0) - amount);
+      st.ledger.unshift({ id: Date.now(), type: "খরচ / লোন", memberId: "ADMIN", method: "ফান্ড", trxId: "-", amount: -amount, note, time: new Date().toLocaleDateString("bn-BD") });
+      saveState(st); render();
     }
 
-    function saveRules() {
+    function saveSettings() {
       const st = loadState();
-      const fridayEnabled = ruleFriday.checked, tuesdayEnabled = ruleTuesday.checked;
-      const fridayAmount = Number(fridayAmount.value) || 0, tuesdayAmount = Number(tuesdayAmount.value) || 0;
-      const totalFund = Number(fundInput.value) || 0, equalization = Number(eqInput.value) || 0;
-      const parts = [];
-      if (fridayEnabled) parts.push(`শুক্রবার ${bn(fridayAmount)} টাকা`);
-      if (tuesdayEnabled) parts.push(`মঙ্গল ${bn(tuesdayAmount)} টাকা`);
-      st.config = {
-        fridayEnabled, tuesdayEnabled, fridayAmount, tuesdayAmount, totalFund, equalization,
-        notice: noticeInput.value.trim() || (parts.length ? `শুধুমাত্র ${parts.join(" ও ")} কিস্তি পরিশোধ করুন।` : "কিস্তি জমা সাময়িক বন্ধ।")
-      };
-      saveState(st); renderAll();
-      adminSaveMsg.textContent = "নিয়ম ও ফান্ড সেভ হয়েছে!";
+      st.config.fridayEnabled = setFridayEnabled.checked;
+      st.config.fridayAmount = Number(setFridayAmount.value || 0);
+      st.config.tuesdayEnabled = setTuesdayEnabled.checked;
+      st.config.tuesdayAmount = Number(setTuesdayAmount.value || 0);
+      st.config.equalizationFee = Number(setEqFee.value || 0);
+      st.config.totalFund = Number(setTotalFund.value || 0);
+      st.config.notice = setNotice.value.trim() || st.config.notice;
+      saveState(st);
+      alert("নিয়ম ও সেটিংস সেভ হয়েছে!");
+      render();
     }
 
-    async function updateAdminCreds() {
-      const id = newAdminId.value.trim(), pass = newAdminPass.value.trim();
-      if (!id || pass.length < 6) {
-        adminCredMsg.textContent = "নতুন আইডি ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+    function paymentNumbersCard() {
+      return `
+        <div class="pay-box">
+          <div style="font-weight:800;">টাকা জমা দেওয়ার নম্বর</div>
+          <div class="pay-num">
+            <span><strong>bKash:</strong> ${PAYMENT_NUMBERS.bkash}</span>
+            <button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.bkash}')">কপি</button>
+          </div>
+          <div class="pay-num">
+            <span><strong>Nagad:</strong> ${PAYMENT_NUMBERS.nagad}</span>
+            <button class="btn btn-soft" onclick="copyText('${PAYMENT_NUMBERS.nagad}')">কপি</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const st = loadState(), c = st.config, role = st.session.role;
+      const ruleLine = [
+        c.fridayEnabled ? `শুক্র ${money(c.fridayAmount)}` : null,
+        c.tuesdayEnabled ? `মঙ্গল ${money(c.tuesdayAmount)}` : null
+      ].filter(Boolean).join(" ও ") || "কিস্তি সাময়িক বন্ধ";
+
+      subHeader.textContent = role === "admin" ? "অ্যাডমিন প্যানেল • কন্ট্রোল ড্যাশবোর্ড" : (role === "member" ? `সদস্য অ্যাপ • ${st.session.memberId}` : `নিয়ম: ${ruleLine}`);
+      rolePill.textContent = role === "admin" ? `অ্যাডমিন: ${st.adminCreds?.id || ""}` : (role === "member" ? st.session.memberId : "অতিথি");
+      authActionBtn.textContent = role === "guest" ? "লগইন" : "লগআউট";
+
+      const tabs = role === "admin"
+        ? [["dashboard","📊","ড্যাশবোর্ড"],["members","👥","সদস্যগণ"],["approvals","✅","অনুমোদন"],["ledger","💳","হিসাব"],["settings","⚙️","সেটিংস"]]
+        : [["dashboard","🏠","হোম"],["ledger","🔁","লেনদেন"],["payment","💳","পেমেন্ট"],["admin","👤","অ্যাডমিন"],["profile","⚙️","প্রোফাইল"]];
+
+      bottomNav.innerHTML = tabs.map(([key, ic, lbl]) => `
+        <button class="nav-item ${activeTab === key ? "active" : ""}" onclick="onTab('${key}')">
+          <span>${ic}</span><span>${lbl}</span>
+        </button>
+      `).join("");
+
+      if (role === "admin") {
+        renderAdminView(st, c);
+      } else {
+        renderMemberOrGuestView(st, c, role);
+      }
+    }
+
+    function onTab(key) {
+      const st = loadState();
+      if (st.session.role !== "admin" && key === "admin") {
+        openAuthModal("admin");
         return;
       }
-      const st = loadState();
-      st.admin = { id, hash: await hashPass(pass) };
-      saveState(st);
-      newAdminPass.value = "";
-      adminCredMsg.textContent = "অ্যাডমিন আইডি ও পাসওয়ার্ড আপডেট হয়েছে।";
+      activeTab = key;
+      render();
     }
 
-    renderAll();
+    function renderAdminView(st, c) {
+      if (activeTab === "members") {
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">অনুমোদিত সদস্যগণ (${st.members.length})</h3>${
+          st.members.length ? st.members.map(m => `<div class="row-item"><div><strong>${m.id}</strong> • ${m.name}<br><small>${m.phone}</small></div><strong>${money(m.balance)}</strong></div>`).join("") : "<p style='color:var(--muted)'>এখনও কোনো সদস্য নেই।</p>"
+        }</div>`;
+        return;
+      }
+      if (activeTab === "approvals") {
+        appRoot.innerHTML = `
+          <div class="card"><h3 style="margin-top:0;">নতুন সদস্য আবেদন (${st.pendingMembers.length})</h3>${
+            st.pendingMembers.length ? st.pendingMembers.map(p => `<div class="row-item"><div><strong>${p.name}</strong><br><small>${p.phone}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectMember(${p.reqId})">বাতিল</button><button class="btn btn-primary" onclick="approveMember(${p.reqId})">অনুমোদন ও আইডি দিন</button></div></div>`).join("") : "<p style='color:var(--muted)'>কোনো আবেদন নেই।</p>"
+          }</div>
+          <div class="card"><h3 style="margin-top:0;">পেন্ডিং পেমেন্ট (${st.pendingPayments.length})</h3>${
+            st.pendingPayments.length ? st.pendingPayments.map(p => `<div class="row-item"><div><strong>${p.memberId}</strong> • ${money(p.amount)}<br><small>${p.method} | TrxID: ${p.trxId}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectPayment(${p.payId})">✕</button><button class="btn btn-primary" onclick="approvePayment(${p.payId})">✓ অনুমোদন</button></div></div>`).join("") : "<p style='color:var(--muted)'>কোনো পেন্ডিং পেমেন্ট নেই।</p>"
+          }</div>`;
+        return;
+      }
+      if (activeTab === "ledger") {
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">হিসাবের খাতা</h3>${
+          st.ledger.length ? st.ledger.map(x => `<div class="row-item"><div><strong>${x.type}</strong> • ${x.memberId}<br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"
+        }</div>`;
+        return;
+      }
+      if (activeTab === "settings") {
+        appRoot.innerHTML = `
+          <div class="card">
+            <h3 style="margin-top:0;">নিয়ম ও ফান্ড সেটিংস</h3>
+            <div class="grid-2">
+              <label class="row-item"><input type="checkbox" id="setFridayEnabled" ${c.fridayEnabled ? "checked" : ""} /> শুক্রবার চালু</label>
+              <label class="row-item"><input type="checkbox" id="setTuesdayEnabled" ${c.tuesdayEnabled ? "checked" : ""} /> মঙ্গলবার চালু (ক্যানসেল করতে আনচেক)</label>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="field"><label>শুক্রবার কিস্তি (৳)</label><input id="setFridayAmount" type="number" value="${c.fridayAmount}" /></div>
+              <div class="field"><label>মঙ্গলবার কিস্তি (৳)</label><input id="setTuesdayAmount" type="number" value="${c.tuesdayAmount}" /></div>
+              <div class="field"><label>সমিতির মোট ফান্ড (৳)</label><input id="setTotalFund" type="number" value="${c.totalFund}" /></div>
+              <div class="field"><label>নতুন সদস্য সমতা (৳)</label><input id="setEqFee" type="number" value="${c.equalizationFee}" /></div>
+            </div>
+            <div class="field"><label>নোটিশ</label><textarea id="setNotice" rows="2">${c.notice}</textarea></div>
+            <button class="btn btn-primary" onclick="saveSettings()">নিয়ম সেভ করুন</button>
+          </div>
+          ${paymentNumbersCard()}`;
+        return;
+      }
+
+      appRoot.innerHTML = `
+        <div class="hero-fund">
+          <div class="sub">সমিতির মোট ফান্ড</div>
+          <div class="amt">${money(c.totalFund)}</div>
+          <div class="meta">সক্রিয় মোট তহবিল • ${bn(st.members.length)} সদস্য</div>
+        </div>
+        <div class="grid-3">
+          <div class="mini-stat s-green"><div>মোট সদস্য</div><div class="num">${bn(st.members.length)}</div></div>
+          <div class="mini-stat s-warn"><div>পেন্ডিং পেমেন্ট</div><div class="num">${bn(st.pendingPayments.length)}</div></div>
+          <div class="mini-stat s-blue"><div>নতুন আবেদন</div><div class="num">${bn(st.pendingMembers.length)}</div></div>
+        </div>
+        <div class="card quick-grid">
+          <button class="quick-btn" onclick="openAuthModal('register')"><span>+</span>নতুন সদস্য</button>
+          <button class="quick-btn" onclick="activeTab='approvals';render();"><span>✓</span>পেমেন্ট অনুমোদন</button>
+          <button class="quick-btn" onclick="activeTab='dashboard';render();document.getElementById('directBox')?.scrollIntoView({behavior:'smooth'});"><span>↓</span>সরাসরি জমা</button>
+          <button class="quick-btn" onclick="activeTab='dashboard';render();document.getElementById('expenseBox')?.scrollIntoView({behavior:'smooth'});"><span>💸</span>খরচ / লোন</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>নতুন সদস্য আবেদন যাচাই (${bn(st.pendingMembers.length)})</strong><button class="btn btn-soft" onclick="activeTab='approvals';render();">সব দেখুন</button></div>
+          ${st.pendingMembers.length ? st.pendingMembers.slice(0,3).map(p => `<div class="row-item"><div><strong>${p.name}</strong><br><small>${p.phone}</small></div><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="rejectMember(${p.reqId})">বাতিল</button><button class="btn btn-primary" onclick="approveMember(${p.reqId})">অনুমোদন ও আইডি দিন</button></div></div>`).join("") : "<p style='color:var(--muted);margin:8px 0 0;'>কোনো নতুন আবেদন নেই।</p>"}
+        </div>
+        <div class="card" id="directBox">
+          <strong>সরাসরি জমা</strong>
+          <div class="grid-2" style="margin-top:8px;">
+            <input id="dirMemberId" placeholder="মেম্বার আইডি (যেমন PSS-2026-001)" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
+            <input id="dirAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="addDirectDeposit()">জমা যোগ করুন</button>
+        </div>
+        <div class="card" id="expenseBox">
+          <strong>খরচ / লোন</strong>
+          <div class="grid-2" style="margin-top:8px;">
+            <input id="expAmount" type="number" placeholder="টাকা" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
+            <input id="expNote" placeholder="বিবরণ" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
+          </div>
+          <button class="btn btn-danger" style="margin-top:8px;" onclick="addExpense()">খরচ/লোন সেভ করুন</button>
+        </div>
+        <div class="card">🔔 <strong>নোটিশ:</strong> ${c.notice}</div>
+      `;
+    }
+
+    function renderMemberOrGuestView(st, c, role) {
+      const me = st.members.find(m => m.id === st.session.memberId);
+      const myPending = st.pendingPayments.filter(p => p.memberId === (me?.id || "")).reduce((s, x) => s + Number(x.amount || 0), 0);
+
+      if (activeTab === "payment") {
+        appRoot.innerHTML = `
+          <div class="card">
+            <h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>
+            ${paymentNumbersCard()}
+            <form onsubmit="submitPayment(event)">
+              ${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" placeholder="PSS-2026-001" required /></div>` : ""}
+              <div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
+              <div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div>
+              <div class="field"><label>TrxID / ট্রানজেকশন আইডি</label><input id="payTrxId" placeholder="যেমন: TRX987654321" required /></div>
+              <button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button>
+            </form>
+          </div>`;
+        return;
+      }
+
+      if (activeTab === "ledger") {
+        const list = me ? st.ledger.filter(x => x.memberId === me.id) : st.ledger;
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">লেনদেনের তালিকা</h3>${
+          list.length ? list.map(x => `<div class="row-item"><div><strong>${x.type}</strong><br><small>${x.method} | ${x.trxId} | ${x.time}</small></div><strong>${money(x.amount)}</strong></div>`).join("") : "<p style='color:var(--muted)'>কোনো লেনদেন নেই।</p>"
+        }</div>`;
+        return;
+      }
+
+      if (activeTab === "profile") {
+        appRoot.innerHTML = `<div class="card"><h3 style="margin-top:0;">প্রোফাইল</h3>${
+          me ? `<p><strong>নাম:</strong> ${me.name}</p><p><strong>আইডি:</strong> ${me.id}</p><p><strong>ফোন:</strong> ${me.phone}</p><p><strong>মোট সঞ্চয়:</strong> ${money(me.balance)}</p>` : `<p style="color:var(--muted);">লগইন করলে আপনার সদস্য প্রোফাইল দেখা যাবে।</p><button class="btn btn-primary" onclick="openAuthModal('member')">সদস্য লগইন</button>`
+        }</div>`;
+        return;
+      }
+
+      appRoot.innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:1.1rem;font-weight:800;">${me ? me.name : "প্রগতি সঞ্চয় সমিতি"}</div><div style="font-size:0.82rem;opacity:0.9;">${me ? `আইডি: ${me.id}` : "সদস্য অ্যাপ"}</div></div>
+          <span class="role-pill">${me ? "সক্রিয় সদস্য" : "অতিথি"}</span>
+        </div>
+        <div class="hero-fund">
+          <div class="sub">সমিতির মোট ফান্ড</div>
+          <div class="amt">${money(c.totalFund)}</div>
+          <div class="meta">সর্বমোট সঞ্চিত তহবিল</div>
+        </div>
+        <div class="grid-2">
+          <div class="mini-stat s-green"><div>আমার মোট সঞ্চয়</div><div class="num">${money(me ? me.balance : 0)}</div></div>
+          <div class="mini-stat s-warn"><div>পেন্ডিং যাচাই (bKash/Nagad)</div><div class="num">${money(myPending)}</div></div>
+        </div>
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px;">সাপ্তাহিক কিস্তির নিয়ম</div>
+          <div class="grid-2">
+            <div class="mini-stat s-green"><div>শুক্রবার কিস্তি</div><div class="num">${c.fridayEnabled ? money(c.fridayAmount) : "বন্ধ"}</div></div>
+            <div class="mini-stat s-blue"><div>মঙ্গলবার কিস্তি</div><div class="num">${c.tuesdayEnabled ? money(c.tuesdayAmount) : "ক্যানসেল/বন্ধ"}</div></div>
+          </div>
+          <div style="margin-top:8px;font-size:0.84rem;color:var(--muted);">🔔 ${c.notice}</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">bKash ও Nagad দিয়ে কিস্তি পরিশোধ</h3>
+          ${paymentNumbersCard()}
+          <form onsubmit="submitPayment(event)">
+            ${!me ? `<div class="field"><label>মেম্বার আইডি</label><input id="payMemberId" placeholder="PSS-2026-001" required /></div>` : ""}
+            <div class="grid-2">
+              <div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
+              <div class="field"><label>পরিমাণ (৳)</label><input id="payAmount" type="number" value="${c.fridayEnabled ? c.fridayAmount : c.tuesdayAmount}" required /></div>
+            </div>
+            <div class="field"><label>TrxID / ট্রানজেকশন আইডি</label><input id="payTrxId" placeholder="যেমন: TRX987654321" required /></div>
+            <button class="btn btn-primary" style="width:100%;">bKash/Nagad দিয়ে সাবমিট করুন</button>
+          </form>
+        </div>
+      `;
+    }
+
+    render();
   </script>
 </body>
 </html>
